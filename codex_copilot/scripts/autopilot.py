@@ -870,6 +870,8 @@ class Pilot:
                 continue
             text = card_text(potion)
             name = card_name(potion)
+            if serious_fight and "buffer" in text and incoming > 0:
+                return potion, {}
             if serious_fight and ("extra time" in text or "duplicator" in name):
                 if any(damage(card) >= 9 or utility_score(card) >= 22 for card in playable):
                     return potion, {}
@@ -890,6 +892,8 @@ class Pilot:
             if not potion.get("can_use_in_combat", True):
                 continue
             if "gain 12 block" in text or ("block" in text and first_number(text) >= 10):
+                return potion, {}
+            if "buffer" in text and leak >= hp:
                 return potion, {}
         if target:
             for potion in player.get("potions", []):
@@ -1261,7 +1265,8 @@ class Pilot:
     def hand_select(self, state: Json) -> bool:
         before = state
         cards = state.get("cards", [])
-        if state.get("selected_cards") and state.get("can_confirm"):
+        prompt = n(state.get("prompt"))
+        if state.get("can_confirm") and (state.get("selected_cards") or "confirm" in prompt):
             if not self.act("combat_confirm_selection", state=state):
                 return False
             self.wait_for_state_change(before)
