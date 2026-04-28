@@ -1,0 +1,554 @@
+[
+  {
+    "id": "act1-frontload-before-greed",
+    "title": "Act 1 frontload before greed",
+    "type": "card_pick_rule",
+    "character": "any",
+    "decisionTypes": [
+      "card_reward",
+      "shop"
+    ],
+    "acts": [
+      1
+    ],
+    "requiredTags": [
+      "needs_frontload_damage"
+    ],
+    "preferredChoiceTags": [
+      "frontload"
+    ],
+    "discouragedChoiceTags": [
+      "greedy",
+      "setup",
+      "slow"
+    ],
+    "recommendation": "Take premium frontload damage before drafting slow setup pieces.",
+    "rationale": "Act 1 losses usually come from failing immediate damage checks, not from lacking long-game ceiling.",
+    "exceptions": "If you already own strong hallway and elite damage, you can take the engine piece that defines the run.",
+    "confidence": 0.93,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Guides hub",
+        "href": "https://sts2guide.com/guides"
+      },
+      {
+        "label": "Characters hub",
+        "href": "https://sts2guide.com/characters"
+      }
+    ]
+  },
+  {
+    "id": "stabilize-block-floor",
+    "title": "Add one real block card early",
+    "type": "card_pick_rule",
+    "character": "any",
+    "decisionTypes": [
+      "card_reward",
+      "shop"
+    ],
+    "acts": [
+      1,
+      2
+    ],
+    "requiredTags": [
+      "needs_reliable_block"
+    ],
+    "preferredChoiceTags": [
+      "block",
+      "stability"
+    ],
+    "recommendation": "Take one efficient stability card before your defensive floor collapses.",
+    "rationale": "The first meaningful block pickup often buys the turns your scaling cards need later.",
+    "exceptions": "If the deck already races cleanly and the fight profile is short, damage can still outrank defense.",
+    "confidence": 0.9,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Guides hub",
+        "href": "https://sts2guide.com/guides"
+      }
+    ]
+  },
+  {
+    "id": "low-hp-route-downshift",
+    "title": "Low HP means route downshift",
+    "type": "route_rule",
+    "character": "any",
+    "decisionTypes": [
+      "route"
+    ],
+    "requiredTags": [
+      "low_hp"
+    ],
+    "preferredRouteTags": [
+      "campfire_available",
+      "event_route"
+    ],
+    "recommendation": "Choose the branch that preserves HP and gives you one clean recovery point.",
+    "rationale": "When HP is the limiting resource, speculative elite routing usually converts one weak position into a dead run.",
+    "exceptions": "Ignore this only when the deck is already elite-ready and the safe branch leaves you without enough rewards to win later.",
+    "confidence": 0.95,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Guides hub",
+        "href": "https://sts2guide.com/guides"
+      }
+    ]
+  },
+  {
+    "id": "shop-remove-over-cute-card",
+    "title": "Remove over speculative filler",
+    "type": "decision_rule",
+    "character": "any",
+    "decisionTypes": [
+      "shop"
+    ],
+    "requiredTags": [
+      "remove_priority_high"
+    ],
+    "recommendation": "If the run is clogged, pay for deck quality before buying a medium-value speculative card.",
+    "rationale": "A clean remove improves every draw step. Medium filler often just makes future decisions harder.",
+    "exceptions": "A run-defining relic or exact payoff card can still outrank the remove.",
+    "confidence": 0.88,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Cards database",
+        "href": "https://sts2guide.com/cards"
+      }
+    ]
+  },
+  {
+    "id": "smith-when-safe",
+    "title": "Smith when the run can afford it",
+    "type": "decision_rule",
+    "character": "any",
+    "decisionTypes": [
+      "rest_site"
+    ],
+    "requiredTags": [
+      "upgrade_target_present"
+    ],
+    "forbiddenTags": [
+      "low_hp"
+    ],
+    "recommendation": "Upgrade when your HP buffer is intact and the upgrade changes a real fight breakpoint.",
+    "rationale": "A meaningful upgrade often saves more HP later than a timid rest does.",
+    "exceptions": "Skip the smith when the next elite or boss can punish even one weak opening draw.",
+    "confidence": 0.86,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Guides hub",
+        "href": "https://sts2guide.com/guides"
+      }
+    ]
+  },
+  {
+    "id": "rest-when-breakpoint",
+    "title": "Rest when HP is the real bottleneck",
+    "type": "decision_rule",
+    "character": "any",
+    "decisionTypes": [
+      "rest_site"
+    ],
+    "requiredTags": [
+      "low_hp"
+    ],
+    "recommendation": "Rest when the next dangerous fight can kill you through a normal draw.",
+    "rationale": "You do not get paid for the upgrade if the run dies before it matters.",
+    "exceptions": "An upgrade that immediately solves the exact next fight can still be correct.",
+    "confidence": 0.92,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Guides hub",
+        "href": "https://sts2guide.com/guides"
+      }
+    ]
+  },
+  {
+    "id": "aoe-before-act2-pain",
+    "title": "Find AoE before Act 2 punishes you",
+    "type": "card_pick_rule",
+    "character": "any",
+    "decisionTypes": [
+      "card_reward",
+      "shop",
+      "boss_prep",
+      "current_plan"
+    ],
+    "requiredTags": [
+      "aoe_gap"
+    ],
+    "preferredChoiceTags": [
+      "aoe"
+    ],
+    "recommendation": "Value one reliable AoE answer before multi-target fights become your run tax.",
+    "rationale": "Some decks can brute-force single targets and still lose badly to swarms or summon fights.",
+    "exceptions": "If your character already solves crowd fights through another axis, the AoE urgency drops.",
+    "confidence": 0.84,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Mechanics reference",
+        "href": "https://sts2guide.com/mechanics"
+      }
+    ]
+  },
+  {
+    "id": "ironclad-strength-needs-payoffs",
+    "title": "Ironclad Strength is best with real payoffs",
+    "type": "build_rule",
+    "character": "ironclad",
+    "decisionTypes": [
+      "card_reward",
+      "current_plan",
+      "boss_prep"
+    ],
+    "preferredPlanTags": [
+      "strength"
+    ],
+    "recommendation": "Commit to Strength only when repeated hits or scaling payoffs already exist in the deck.",
+    "rationale": "Strength cards without enough hit volume behave like optimistic blanks.",
+    "exceptions": "An extremely efficient Strength enabler can be taken early, but it should shape later picks immediately.",
+    "confidence": 0.82,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Characters hub",
+        "href": "https://sts2guide.com/characters"
+      }
+    ]
+  },
+  {
+    "id": "ironclad-exhaust-not-half-built",
+    "title": "Do not half-build Exhaust",
+    "type": "trap_rule",
+    "character": "ironclad",
+    "decisionTypes": [
+      "card_reward",
+      "current_plan"
+    ],
+    "preferredPlanTags": [
+      "exhaust"
+    ],
+    "recommendation": "Only move into Exhaust when you have either payoff density or a clear draw-quality reason.",
+    "rationale": "Random exhaust pieces with no engine make the deck smaller but not stronger.",
+    "exceptions": "A standalone premium card that also exhausts can still be correct.",
+    "confidence": 0.79,
+    "status": "needs_review",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Characters hub",
+        "href": "https://sts2guide.com/characters"
+      }
+    ]
+  },
+  {
+    "id": "silent-poison-needs-stall",
+    "title": "Poison needs stall, not hope",
+    "type": "build_rule",
+    "character": "silent",
+    "decisionTypes": [
+      "card_reward",
+      "current_plan",
+      "boss_prep"
+    ],
+    "preferredPlanTags": [
+      "poison"
+    ],
+    "recommendation": "Force poison only when the deck can buy turns with defense, weak, or draw control.",
+    "rationale": "Poison lines win long fights; they fail when you die before the stacks matter.",
+    "exceptions": "Exceptionally efficient poison payoff plus immediate stall can justify early commitment.",
+    "confidence": 0.84,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Characters hub",
+        "href": "https://sts2guide.com/characters"
+      }
+    ]
+  },
+  {
+    "id": "silent-sly-density",
+    "title": "Sly wants density",
+    "type": "build_rule",
+    "character": "silent",
+    "decisionTypes": [
+      "card_reward",
+      "current_plan"
+    ],
+    "preferredPlanTags": [
+      "sly",
+      "discard"
+    ],
+    "recommendation": "Take Sly or discard payoffs only when the trigger rate will be real.",
+    "rationale": "The shell gets punished when you spend picks on conditional cards that rarely turn on.",
+    "exceptions": "A generically strong card that happens to support the shell is still fine.",
+    "confidence": 0.8,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Characters hub",
+        "href": "https://sts2guide.com/characters"
+      }
+    ]
+  },
+  {
+    "id": "defect-focus-after-orbs",
+    "title": "Focus is better after Orb generation exists",
+    "type": "build_rule",
+    "character": "defect",
+    "decisionTypes": [
+      "card_reward",
+      "current_plan",
+      "boss_prep"
+    ],
+    "preferredPlanTags": [
+      "focus",
+      "orbs"
+    ],
+    "recommendation": "Prioritize Focus once you already create Orbs reliably; otherwise take the card that makes your engine real.",
+    "rationale": "Multipliers are strongest after the base engine exists.",
+    "exceptions": "A premium standalone Focus card can still be correct if your next few picks can support it.",
+    "confidence": 0.85,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Characters hub",
+        "href": "https://sts2guide.com/characters"
+      }
+    ]
+  },
+  {
+    "id": "defect-respect-act1",
+    "title": "Defect still needs Act 1 damage",
+    "type": "trap_rule",
+    "character": "defect",
+    "decisionTypes": [
+      "card_reward",
+      "route",
+      "current_plan"
+    ],
+    "acts": [
+      1
+    ],
+    "requiredTags": [
+      "needs_frontload_damage"
+    ],
+    "recommendation": "Do not hide behind future scaling. Patch the early damage check first.",
+    "rationale": "Defect has high ceiling, but setup-only decks can still get rolled before they reach it.",
+    "exceptions": "If you already found premium frontload, you can start taking engine cards immediately.",
+    "confidence": 0.87,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Characters hub",
+        "href": "https://sts2guide.com/characters"
+      }
+    ]
+  },
+  {
+    "id": "necro-doom-needs-time",
+    "title": "Doom needs time to matter",
+    "type": "build_rule",
+    "character": "necrobinder",
+    "decisionTypes": [
+      "card_reward",
+      "current_plan",
+      "boss_prep"
+    ],
+    "preferredPlanTags": [
+      "doom"
+    ],
+    "recommendation": "Take Doom pieces when your run already has enough block, summon value, or tempo to let the stacks resolve.",
+    "rationale": "Doom is powerful delayed damage; fragile decks die before their own engine pays them back.",
+    "exceptions": "Extremely efficient Doom pieces are still fine if the next few fights are slow enough.",
+    "confidence": 0.9,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Necrobinder guide",
+        "href": "https://sts2guide.com/characters/necrobinder"
+      },
+      {
+        "label": "Mechanics reference",
+        "href": "https://sts2guide.com/mechanics"
+      }
+    ]
+  },
+  {
+    "id": "necro-osty-is-a-resource",
+    "title": "Treat Osty as a resource",
+    "type": "build_rule",
+    "character": "necrobinder",
+    "decisionTypes": [
+      "combat_plan",
+      "current_plan",
+      "card_reward"
+    ],
+    "preferredPlanTags": [
+      "osty",
+      "summon"
+    ],
+    "recommendation": "Make explicit Osty trades for block, damage, or sacrifice value instead of passively hoping he solves everything.",
+    "rationale": "Necrobinder decks get stronger when Osty decisions are deliberate and tied to the run's current bottleneck.",
+    "exceptions": "Pure Doom shells can treat Osty as utility first if the rest of the engine is already online.",
+    "confidence": 0.83,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Necrobinder guide",
+        "href": "https://sts2guide.com/characters/necrobinder"
+      }
+    ]
+  },
+  {
+    "id": "necro-dont-stack-greed",
+    "title": "Do not stack every Necrobinder payoff at once",
+    "type": "trap_rule",
+    "character": "necrobinder",
+    "decisionTypes": [
+      "card_reward",
+      "current_plan"
+    ],
+    "preferredPlanTags": [
+      "doom",
+      "souls",
+      "osty"
+    ],
+    "discouragedChoiceTags": [
+      "greedy",
+      "slow",
+      "setup"
+    ],
+    "recommendation": "Pick the payoff that your current shell can actually support rather than adding every high-ceiling piece.",
+    "rationale": "Necrobinder loses coherence quickly when the deck adds too many setup cards before securing stability.",
+    "exceptions": "If relics or prior picks already solve tempo, a greed pick can be right.",
+    "confidence": 0.89,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Necrobinder guide",
+        "href": "https://sts2guide.com/characters/necrobinder"
+      }
+    ]
+  },
+  {
+    "id": "regent-forge-window",
+    "title": "Regent needs a real Forge window",
+    "type": "build_rule",
+    "character": "regent",
+    "decisionTypes": [
+      "card_reward",
+      "current_plan",
+      "rest_site"
+    ],
+    "preferredPlanTags": [
+      "forge"
+    ],
+    "recommendation": "Draft Forge cards when you can point to the turn window or payoff they are setting up.",
+    "rationale": "Forge is strongest as a plan, not as a decorative keyword.",
+    "exceptions": "A premium Forge enabler can still be correct if the next few rewards likely complete the shell.",
+    "confidence": 0.86,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Mechanics reference",
+        "href": "https://sts2guide.com/mechanics"
+      },
+      {
+        "label": "Characters hub",
+        "href": "https://sts2guide.com/characters"
+      }
+    ]
+  },
+  {
+    "id": "regent-stars-need-spenders",
+    "title": "Stars need spenders",
+    "type": "trap_rule",
+    "character": "regent",
+    "decisionTypes": [
+      "card_reward",
+      "current_plan"
+    ],
+    "preferredPlanTags": [
+      "stars"
+    ],
+    "recommendation": "Do not stack star generation without enough actual ways to cash the resource in.",
+    "rationale": "Resource cards look productive but can clog the deck if the payoff count is too low.",
+    "exceptions": "A relic or card already giving repeated star sinks lowers the risk.",
+    "confidence": 0.8,
+    "status": "needs_review",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Mechanics reference",
+        "href": "https://sts2guide.com/mechanics"
+      }
+    ]
+  },
+  {
+    "id": "boss-prep-name-the-check",
+    "title": "Boss prep starts by naming the real check",
+    "type": "boss_prep_rule",
+    "character": "any",
+    "decisionTypes": [
+      "boss_prep",
+      "current_plan"
+    ],
+    "recommendation": "Ask what the next boss or elite is checking: burst damage, sustained block, scaling, or crowd control. Draft toward that concrete failure point.",
+    "rationale": "Vague prep creates vague decks. Specific checks create disciplined picks.",
+    "exceptions": "If the boss is still unknown, prepare the deck's broadest weakness first.",
+    "confidence": 0.89,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Guides hub",
+        "href": "https://sts2guide.com/guides"
+      }
+    ]
+  },
+  {
+    "id": "manual-refresh-flag-volatile",
+    "title": "Manual refresh should flag volatile rules",
+    "type": "decision_rule",
+    "character": "any",
+    "decisionTypes": [
+      "current_plan"
+    ],
+    "recommendation": "Rules tied to patch-sensitive ranking or volatile mechanics should be marked for manual review after each content refresh.",
+    "rationale": "The system stays trustworthy only if you can see which advice might have drifted.",
+    "exceptions": "Purely structural rules like 'low HP route safer' can stay active longer.",
+    "confidence": 0.76,
+    "status": "active",
+    "patch": "Manual Snapshot · Early Access v0.103.x",
+    "sources": [
+      {
+        "label": "Cards database",
+        "href": "https://sts2guide.com/cards"
+      }
+    ]
+  }
+]

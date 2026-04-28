@@ -1,0 +1,1 @@
+Strike x4, Defend x4, Bash, Sword Boomerang+, Aggression+, Body Slam+, Greed, Dark Embrace, Tremble, Rampage++

@@ -1,10 +1,13 @@
 # Byte-compiled / optimized / DLL files
+.DS_Store
+pics/
 __pycache__/
 *.py[codz]
 *$py.class
 
 # C extensions
 *.so
+*.dll
 
 # Distribution / packaging
 .Python

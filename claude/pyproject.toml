@@ -1,0 +1,26 @@
+[project]
+name = "sts2-coach"
+version = "0.1.0"
+description = "Karpathy-style interactive coach for Slay the Spire 2"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "numpy>=1.26",
+    "rich>=13.7",
+    "pillow>=10.0",
+    "openai>=1.40",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+sts2-coach = "coach.__main__:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

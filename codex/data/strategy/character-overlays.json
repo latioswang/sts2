@@ -1,0 +1,83 @@
+[
+  {
+    "id": "ironclad",
+    "name": "Ironclad",
+    "rosterRole": "Safest first pick for learning early pacing and HP management.",
+    "mechanicFocus": [
+      "Strength",
+      "Exhaust",
+      "self-damage pressure"
+    ],
+    "summary": "Ironclad is the low-overhead character: stabilize Act 1 first, then lean into Strength or Exhaust only when you already own the payoffs.",
+    "starterPriorities": [
+      "Find clean frontload damage before forcing scaling.",
+      "Add one efficient block card before overcommitting to greed.",
+      "Use HP as a resource, not as permission to draft junk."
+    ]
+  },
+  {
+    "id": "silent",
+    "name": "Silent",
+    "rosterRole": "Sequencing-heavy character with draw/discard, Sly, and poison lines.",
+    "mechanicFocus": [
+      "Discard tempo",
+      "Sly triggers",
+      "Poison finishers"
+    ],
+    "summary": "Silent wins when her deck stays coherent: enough defense to survive, enough density to actually trigger discard or poison payoffs, and no random half-builds.",
+    "starterPriorities": [
+      "Do not confuse card draw with defense.",
+      "Only force poison when you can reliably stall.",
+      "Sly and discard payoffs need density, not one-offs."
+    ]
+  },
+  {
+    "id": "defect",
+    "name": "Defect",
+    "rosterRole": "Scaling-focused character centered on Orb cycling and Focus.",
+    "mechanicFocus": [
+      "Orbs",
+      "Focus",
+      "passive setup turns"
+    ],
+    "summary": "Defect has some of the cleanest late-game scaling, but Act 1 still punishes decks that spend too many turns setting up without frontload damage.",
+    "starterPriorities": [
+      "Respect frontload damage in Act 1.",
+      "Focus is premium once you already generate useful Orbs.",
+      "Do not overload on setup cards with no immediate payoff."
+    ]
+  },
+  {
+    "id": "necrobinder",
+    "name": "Necrobinder",
+    "rosterRole": "High-setup character centered on Doom, Osty, and Soul conversion.",
+    "mechanicFocus": [
+      "Doom",
+      "Osty",
+      "Souls",
+      "summons"
+    ],
+    "summary": "Necrobinder rewards planning and resource conversion. Doom wants time, Osty is a real resource, and your best runs know when to play for stability instead of greed.",
+    "starterPriorities": [
+      "Draft enough stability so Doom gets time to matter.",
+      "Treat Osty as a resource, not a mascot.",
+      "Do not force every slow payoff at once."
+    ]
+  },
+  {
+    "id": "regent",
+    "name": "Regent",
+    "rosterRole": "High-overhead character built around Stars, Forge, and delayed payoff windows.",
+    "mechanicFocus": [
+      "Stars",
+      "Forge",
+      "summon pressure"
+    ],
+    "summary": "Regent decks need enough early survival to reach their stronger windows. Stars and Forge are powerful only when you can cash them in on time.",
+    "starterPriorities": [
+      "Secure survival before stacking slow economy.",
+      "Forge cards are stronger when you already know the payoff window.",
+      "Do not draft star generation without real spenders."
+    ]
+  }
+]

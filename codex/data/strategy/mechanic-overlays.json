@@ -1,0 +1,117 @@
+[
+  {
+    "id": "strength",
+    "name": "Strength",
+    "character": "ironclad",
+    "summary": "Persistent attack scaling that turns repeated hits into real damage pressure.",
+    "tags": [
+      "scaling",
+      "damage"
+    ]
+  },
+  {
+    "id": "exhaust",
+    "name": "Exhaust",
+    "character": "ironclad",
+    "summary": "Temporary card removal that can improve draw quality or trigger payoffs, but only if the shell is deliberate.",
+    "tags": [
+      "thinning",
+      "synergy",
+      "engine"
+    ]
+  },
+  {
+    "id": "sly",
+    "name": "Sly",
+    "character": "silent",
+    "summary": "Sequencing-oriented payoff pattern that gets stronger with reliable trigger density, not isolated support cards.",
+    "tags": [
+      "tempo",
+      "synergy"
+    ]
+  },
+  {
+    "id": "poison",
+    "name": "Poison",
+    "character": "silent",
+    "summary": "Delayed damage engine that wants stall, defense, and repeat application.",
+    "tags": [
+      "scaling",
+      "stall"
+    ]
+  },
+  {
+    "id": "orbs",
+    "name": "Orbs",
+    "character": "defect",
+    "summary": "Passive and burst resources whose value rises sharply with Focus and Orb generation.",
+    "tags": [
+      "engine",
+      "scaling"
+    ]
+  },
+  {
+    "id": "focus",
+    "name": "Focus",
+    "character": "defect",
+    "summary": "Multiplier for Orb output. Premium once Orb generation is already live.",
+    "tags": [
+      "scaling",
+      "multiplier"
+    ]
+  },
+  {
+    "id": "doom",
+    "name": "Doom",
+    "character": "necrobinder",
+    "summary": "Delayed damage mechanic that rewards time, planning, and enough defensive space to let the stacks resolve.",
+    "tags": [
+      "delayed_damage",
+      "setup",
+      "scaling"
+    ]
+  },
+  {
+    "id": "osty",
+    "name": "Osty",
+    "character": "necrobinder",
+    "summary": "Necrobinder's skeletal companion. Strong runs make explicit choices about using Osty for block, offense, or sacrifice value.",
+    "tags": [
+      "resource",
+      "summon",
+      "utility"
+    ]
+  },
+  {
+    "id": "souls",
+    "name": "Souls",
+    "character": "necrobinder",
+    "summary": "Flexible resource cards that smooth turns and enable conversion patterns.",
+    "tags": [
+      "resource",
+      "tempo",
+      "conversion"
+    ]
+  },
+  {
+    "id": "stars",
+    "name": "Stars",
+    "character": "regent",
+    "summary": "Accumulating combat resource that becomes powerful only when paired with real spenders.",
+    "tags": [
+      "resource",
+      "engine"
+    ]
+  },
+  {
+    "id": "forge",
+    "name": "Forge",
+    "character": "regent",
+    "summary": "Delayed payoff mechanic. Forge is strongest when your deck already has survival and a known window to cash in.",
+    "tags": [
+      "setup",
+      "engine",
+      "payoff"
+    ]
+  }
+]

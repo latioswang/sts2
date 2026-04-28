@@ -1,0 +1,22 @@
+{
+  "name": "codex-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent-first Slay the Spire 2 copilot knowledge workspace.",
+  "scripts": {
+    "sts2": ".venv/bin/cli-anything-sts2",
+    "bridge:state": ".venv/bin/cli-anything-sts2 state",
+    "bridge:raw-state": ".venv/bin/cli-anything-sts2 raw-state",
+    "bridge:install-mod": "vendor/cli-anything-sts2/bridge/install/install_bridge.sh",
+    "bridge:test": ".venv/bin/python -m pytest vendor/cli-anything-sts2/cli_anything/slay_the_spire_ii/tests/test_core.py -q",
+    "autopilot": ".venv/bin/python scripts/autopilot.py",
+    "sync:wiki": "node scripts/sync_wiki_kb.mjs",
+    "kb:catalog": "node scripts/rebuild_catalog.mjs",
+    "kb:find": "node scripts/find_kb.mjs",
+    "run:new": "node scripts/new_run_log.mjs",
+    "lesson:draft": "node scripts/draft_lesson.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

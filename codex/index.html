@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spiremind | StS2 Interactive KB</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <div class="app-shell">
+      <header class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Spire Codex Sync · KB-First Research Desk</p>
+          <h1>Spiremind</h1>
+          <p class="lede">
+            A state-aware Slay the Spire 2 copilot that turns synced game facts,
+            local strategy notes, and run state into step-by-step advice.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <div class="meta-chip">
+            <span class="meta-label">Snapshot</span>
+            <strong id="snapshot-version">Loading…</strong>
+          </div>
+          <div class="meta-chip">
+            <span class="meta-label">Codex</span>
+            <strong id="live-model-status">Checking…</strong>
+          </div>
+          <button class="secondary" id="toggle-live-model" type="button">
+            Use Codex
+          </button>
+          <button class="secondary" id="toggle-reasoning" type="button">
+            Show reasoning inputs
+          </button>
+          <button id="copy-packet" type="button">Copy prompt packet</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel state-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Run State</p>
+              <h2>Current run</h2>
+            </div>
+            <div class="sample-controls">
+              <label for="sample-run">Sample</label>
+              <select id="sample-run"></select>
+              <button class="secondary" id="load-sample" type="button">
+                Load
+              </button>
+            </div>
+          </div>
+
+          <form id="run-form">
+            <div class="grid two">
+              <label>
+                Character
+                <select id="character" name="character"></select>
+              </label>
+              <label>
+                Intent
+                <select id="next-decision" name="nextDecision">
+                  <option value="card_reward">Card reward</option>
+                  <option value="route">Route</option>
+                  <option value="rest_site">Rest site</option>
+                  <option value="shop">Shop</option>
+                  <option value="combat_plan">Combat plan</option>
+                  <option value="boss_prep">Boss prep</option>
+                  <option value="current_plan">Current plan</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid three">
+              <label>
+                Act
+                <select id="act" name="act">
+                  <option value="1">Act 1</option>
+                  <option value="2">Act 2</option>
+                  <option value="3">Act 3</option>
+                </select>
+              </label>
+              <label>
+                Floor
+                <input id="floor" name="floor" type="number" min="1" value="1" />
+              </label>
+              <label>
+                Gold
+                <input id="gold" name="gold" type="number" min="0" value="99" />
+              </label>
+            </div>
+
+            <div class="grid three">
+              <label>
+                HP current
+                <input
+                  id="hp-current"
+                  name="hpCurrent"
+                  type="number"
+                  min="1"
+                  placeholder="Optional"
+                />
+              </label>
+              <label>
+                HP max
+                <input id="hp-max" name="hpMax" type="number" min="1" value="72" />
+              </label>
+              <label>
+                Boss / threat
+                <input
+                  id="boss"
+                  name="boss"
+                  type="text"
+                  list="boss-suggestions"
+                  placeholder="Byrdonis, Hexaghost, Lagavulin, unknown…"
+                />
+                <datalist id="boss-suggestions"></datalist>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">Choices + screenshots</div>
+              <input id="choice-options" name="choiceOptions" type="hidden" />
+              <div id="choice-options-field" class="tag-field">
+                <div class="tag-field-shell">
+                  <div class="tag-chip-list"></div>
+                  <input
+                    id="choice-options-input"
+                    class="tag-field-input"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Choice options"
+                    placeholder="Type an option, then press Enter"
+                  />
+                </div>
+                <div class="tag-suggestions hidden"></div>
+                <p id="choice-options-hint" class="field-hint">
+                  Search cards, relics, potions, or quick choices like
+                  <code>Skip</code>, <code>Rest</code>, and <code>Smith</code>.
+                  Custom entries still work: <code>Arc Lattice [orb, focus, scaling]</code>.
+                </p>
+              </div>
+              <section class="screenshot-field screenshot-field-inline" aria-labelledby="screenshot-title">
+                <div class="screenshot-field-head">
+                  <div>
+                    <strong id="screenshot-title">Screenshot shortcut</strong>
+                    <p class="field-hint">
+                      Paste a reward screen, map, shop, or inventory panel here
+                      to avoid retyping visible information.
+                    </p>
+                  </div>
+                  <div class="screenshot-toolbar">
+                    <input
+                      id="screenshot-input"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                      multiple
+                      hidden
+                    />
+                    <button class="secondary" id="pick-screenshots" type="button">
+                      Pick images
+                    </button>
+                    <button class="ghost" id="clear-screenshots" type="button">
+                      Clear
+                    </button>
+                  </div>
+                </div>
+                <div
+                  id="screenshot-dropzone"
+                  class="screenshot-dropzone"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Paste or choose screenshots"
+                >
+                  <div class="screenshot-dropzone-copy">
+                    <strong>Paste screenshot here</strong>
+                    <span>
+                      Click to choose files, or press Command/Ctrl + V anywhere
+                      with an image on your clipboard.
+                    </span>
+                  </div>
+                </div>
+                <div id="screenshot-list" class="screenshot-list">
+                  <div class="search-empty">No screenshots attached yet.</div>
+                </div>
+              </section>
+              <section class="live-trace-panel" aria-labelledby="live-trace-title">
+                <div class="live-trace-head">
+                  <strong id="live-trace-title">Codex trace</strong>
+                  <span id="live-trace-status" class="muted">Idle</span>
+                </div>
+                <pre id="live-trace-log" class="live-trace-log">No Codex run yet.</pre>
+              </section>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">Deck</div>
+              <input id="deck" name="deck" type="hidden" />
+              <div id="deck-field" class="tag-field">
+                <div class="tag-field-shell">
+                  <div class="tag-chip-list"></div>
+                  <input
+                    id="deck-input"
+                    class="tag-field-input"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Deck"
+                    placeholder="Type a card, then press Enter"
+                  />
+                </div>
+                <div class="tag-suggestions hidden"></div>
+                <p class="field-hint">
+                  Add one card per tag. Use <code>+</code> for upgrades and keep
+                  custom tags if needed, like <code>Custom payoff [doom, scaling]</code>.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid two">
+              <div class="field-group">
+                <div class="field-label">Relics / inventory</div>
+                <input id="relics" name="relics" type="hidden" />
+                <div id="relics-field" class="tag-field compact">
+                  <div class="tag-field-shell">
+                    <div class="tag-chip-list"></div>
+                    <input
+                      id="relics-input"
+                      class="tag-field-input"
+                      type="text"
+                      autocomplete="off"
+                      spellcheck="false"
+                      aria-label="Relics / inventory"
+                      placeholder="Type a relic, then press Enter"
+                    />
+                  </div>
+                  <div class="tag-suggestions hidden"></div>
+                  <p class="field-hint">
+                    Known relics autocomplete from the synced Spire Codex snapshot.
+                    Unknown relics can still be added with inline tags.
+                  </p>
+                </div>
+              </div>
+              <div class="field-group">
+                <div class="field-label">Potions</div>
+                <input id="potions" name="potions" type="hidden" />
+                <div id="potions-field" class="tag-field compact">
+                  <div class="tag-field-shell">
+                    <div class="tag-chip-list"></div>
+                    <input
+                      id="potions-input"
+                      class="tag-field-input"
+                      type="text"
+                      autocomplete="off"
+                      spellcheck="false"
+                      aria-label="Potions"
+                      placeholder="Type a potion, then press Enter"
+                    />
+                  </div>
+                  <div class="tag-suggestions hidden"></div>
+                  <p class="field-hint">
+                    Potion suggestions come from the synced Spire Codex snapshot.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <label>
+              Map branches
+              <textarea
+                id="map-branches"
+                name="mapBranches"
+                rows="4"
+                placeholder="One path per line. Example:
+Safe: hallway, event, rest, boss
+Greedy: elite, hallway, elite, rest, boss"
+              ></textarea>
+            </label>
+
+            <label>
+              Notes
+              <textarea
+                id="notes"
+                name="notes"
+                rows="3"
+                placeholder="Free-form context: next elite is Lagavulin, potion belt full, need damage, etc."
+              ></textarea>
+            </label>
+
+            <label>
+              Codex question
+              <textarea
+                id="question"
+                name="question"
+                rows="3"
+                placeholder="Optional natural-language ask for Codex.
+Example: Given these three cards, which one keeps my Doom line clean while still passing Act 1 damage?"
+              ></textarea>
+            </label>
+          </form>
+
+          <div class="panel-heading compact">
+            <div>
+              <p class="section-kicker">Run Memory</p>
+              <h3>Current plan</h3>
+            </div>
+          </div>
+          <div id="plan-memory" class="plan-memory"></div>
+
+          <div id="challenge-panel" class="challenge-panel hidden">
+            <div class="panel-heading compact">
+              <div>
+                <p class="section-kicker">Challenge Mode</p>
+                <h3>Answer before locking advice</h3>
+              </div>
+            </div>
+            <div id="challenge-questions" class="challenge-questions"></div>
+            <button id="submit-challenge" type="button">Lock challenged advice</button>
+          </div>
+
+          <div class="form-actions">
+            <button id="analyze-choice" type="button">Analyze current choice</button>
+            <button class="secondary" id="plan-button" type="button">
+              What is my plan?
+            </button>
+            <button class="secondary" id="lookahead-button" type="button">
+              What am I looking for next?
+            </button>
+            <button class="secondary" id="challenge-button" type="button">
+              Challenge me
+            </button>
+          </div>
+
+          <div class="utility-actions">
+            <button class="ghost" id="save-snapshot" type="button">Save snapshot</button>
+            <button class="ghost" id="export-run" type="button">Export run JSON</button>
+            <button class="ghost" id="reset-run" type="button">Reset</button>
+          </div>
+        </aside>
+
+        <section class="coach-column">
+          <section class="panel coach-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">Coach</p>
+                <h2>Step-by-step guidance</h2>
+              </div>
+              <div class="coach-badge">
+                <span id="confidence-badge">Waiting for analysis</span>
+              </div>
+            </div>
+            <div id="chat-log" class="chat-log"></div>
+          </section>
+
+          <section class="panel inspector-panel">
+            <div class="inspector-tabs">
+              <button class="tab active" data-tab="reasoning" type="button">
+                Reasoning
+              </button>
+              <button class="tab" data-tab="atoms" type="button">KB atoms</button>
+              <button class="tab" data-tab="patch" type="button">Patch desk</button>
+            </div>
+
+            <div id="reasoning-tab" class="tab-panel active">
+              <div id="reasoning-panel"></div>
+            </div>
+
+            <div id="atoms-tab" class="tab-panel">
+              <div class="search-strip">
+                <input
+                  id="atom-search"
+                  type="search"
+                  placeholder="Filter notes, mechanics, characters…"
+                />
+                <select id="atom-filter-character">
+                  <option value="all">All characters</option>
+                </select>
+                <select id="atom-filter-type">
+                  <option value="all">All note types</option>
+                </select>
+              </div>
+              <div id="knowledge-panel" class="knowledge-panel"></div>
+            </div>
+
+            <div id="patch-tab" class="tab-panel">
+              <div id="patch-panel" class="patch-panel"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./data/knowledge.js"></script>
+    <script src="./engine.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

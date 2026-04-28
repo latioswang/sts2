@@ -1,0 +1,7 @@
+.env
+.run_state.json
+data/history.jsonl
+data/raw/
+data/chunks.jsonl
+data/embeddings.npy
+.venv/
