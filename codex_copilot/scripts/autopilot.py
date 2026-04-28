@@ -489,6 +489,86 @@ class Pilot:
             score -= 10
         return score
 
+    def deck_power_score(self, state: Json) -> float:
+        profile = self.profile(state)
+        return (
+            profile["frontload_count"] * 14
+            + profile["aoe_count"] * 10
+            + profile["scaling_count"] * 12
+            + profile["draw_count"] * 8
+            + max(0, profile["avg_attack_damage"] - 6) * 2
+            + profile["block_count"] * 4
+            - max(0, profile["starter_count"] - 6) * 4
+        )
+
+    def map_node_type(self, node: Json) -> str:
+        text = n(node)
+        node_type = n(node.get("type") or node.get("room_type") or node.get("symbol") or node.get("node_type"))
+        if "elite" in text or node_type == "elite":
+            return "elite"
+        if "rest" in text or "camp" in text or node_type == "restsite":
+            return "rest"
+        if "shop" in text or "merchant" in text:
+            return "shop"
+        if "treasure" in text or "chest" in text:
+            return "treasure"
+        if "event" in text or "unknown" in text or "?" in text:
+            return "event"
+        if "monster" in text or "enemy" in text:
+            return "monster"
+        if "boss" in text:
+            return "boss"
+        return node_type or "unknown"
+
+    def map_node_score(self, node: Json, state: Json, *, lookahead: bool = False) -> float:
+        player = state.get("player", {})
+        hp = int(player.get("hp") or 0)
+        max_hp = max(1, int(player.get("max_hp") or 1))
+        hp_ratio = hp / max_hp
+        gold = int(player.get("gold") or 0)
+        profile = self.profile(state)
+        power = self.deck_power_score(state)
+        node_type = self.map_node_type(node)
+        value = 0.0
+
+        if node_type == "elite":
+            if hp_ratio < 0.50:
+                value -= 140
+            elif hp_ratio < 0.70:
+                value -= 70
+            else:
+                value += 34
+            value += clamp((power - 70) * 0.35, -30, 35)
+            if profile["frontload_count"] < 3:
+                value -= 24
+        elif node_type == "rest":
+            value += 90 if hp_ratio < 0.50 else 44 if hp_ratio < 0.70 else 12
+        elif node_type == "shop":
+            value += 36 if gold >= 150 else 24 if gold >= 90 else 8
+            if profile["starter_count"] >= 6 and gold >= 75:
+                value += 14
+        elif node_type == "monster":
+            value += 18 if hp_ratio >= 0.60 else -18
+            if profile["frontload_count"] < 3:
+                value += 10
+        elif node_type == "treasure":
+            value += 20
+        elif node_type == "event":
+            value += 14 if hp_ratio > 0.50 else 8
+        elif node_type == "boss":
+            value += 4
+
+        if lookahead:
+            value *= 0.45
+        for lead in node.get("leads_to", []) or []:
+            lead_type = self.map_node_type(lead)
+            value += self.map_node_score(lead, state, lookahead=True)
+            if node_type == "elite" and lead_type == "rest":
+                value += 24
+            if node_type == "elite" and lead_type in {"shop", "treasure"}:
+                value += 10
+        return value
+
     def act(self, action: str, state: Json | None = None, **payload: Any) -> bool:
         if state is not None:
             key = (self.state_sig(state), action, tuple(sorted(payload.items())))
@@ -707,6 +787,9 @@ class Pilot:
                     best_sequence = sequence
         if not best_sequence:
             return max(playable, key=lambda c: combat_card_score(c, state))
+        current_block = int(state.get("player", {}).get("block") or 0)
+        if best_score < 5 and incoming_damage(state) <= current_block:
+            return None
         self.record(
             "combat_plan",
             score=round(best_score, 2),
@@ -729,15 +812,37 @@ class Pilot:
         total_block = current_block
         utility = 0.0
         spent = 0
+        temporary_strength = 0
+        vulnerable = any("vulnerable" in n(status) for status in (target or {}).get("status", []))
         for card in sequence:
+            text = card_text(card)
             dmg = damage(card)
+            if dmg > 0:
+                dmg += temporary_strength
+                if vulnerable:
+                    dmg = int(dmg * 1.5)
             total_damage += dmg
             total_block += block(card)
             utility += utility_score(card)
             spent += card_cost(card)
+            if "strength" in text:
+                nums = all_numbers(text)
+                if nums:
+                    temporary_strength += max(nums)
+            if "vulnerable" in text:
+                vulnerable = True
+            if "weak" in text and incoming:
+                utility += min(12, incoming * 0.25)
         mitigated = min(incoming, total_block)
         unblocked = max(0, incoming - total_block)
         lethal_bonus = 90 if target and total_damage >= target_hp else 0
+        all_enemies_lethal = (
+            bool(live_enemies(state))
+            and any(has_aoe(card) for card in sequence)
+            and total_damage >= sum(enemy_hp(enemy) for enemy in live_enemies(state))
+        )
+        if all_enemies_lethal:
+            lethal_bonus += 120
         overblock_penalty = max(0, total_block - incoming - 8) * (0.8 if incoming else 1.5)
         block_weight = 6.0 if hp_ratio < 0.35 else 4.0
         leak_penalty = 18.0 if hp_ratio < 0.35 else 8.0
@@ -765,6 +870,8 @@ class Pilot:
                 continue
             text = card_text(potion)
             name = card_name(potion)
+            if serious_fight and "buffer" in text and incoming > 0:
+                return potion, {}
             if serious_fight and ("extra time" in text or "duplicator" in name):
                 if any(damage(card) >= 9 or utility_score(card) >= 22 for card in playable):
                     return potion, {}
@@ -785,6 +892,8 @@ class Pilot:
             if not potion.get("can_use_in_combat", True):
                 continue
             if "gain 12 block" in text or ("block" in text and first_number(text) >= 10):
+                return potion, {}
+            if "buffer" in text and leak >= hp:
                 return potion, {}
         if target:
             for potion in player.get("potions", []):
@@ -876,7 +985,7 @@ class Pilot:
             return True
         target = target_enemy(state)
         payload: Json = {"card_index": card["index"]}
-        if n(card.get("target_type")) in {"anyenemy", "enemy", "allenemies"} and target:
+        if n(card.get("target_type")) in {"anyenemy", "enemy"} and target:
             payload["target"] = target["entity_id"]
         if not self.act("play_card", state=state, **payload):
             return False
@@ -931,36 +1040,17 @@ class Pilot:
             log("map has no available next_options; waiting for room transition")
             time.sleep(self.delay)
             return True
-        hp = int(state.get("player", {}).get("hp") or 0)
-        max_hp = max(1, int(state.get("player", {}).get("max_hp") or 1))
-        hp_ratio = hp / max_hp
         def score(choice: Json) -> float:
-            text = n(choice)
-            node_type = n(choice.get("type") or choice.get("room_type") or choice.get("symbol") or choice.get("node_type"))
-            value = 0.0
-            if "elite" in text or node_type == "elite":
-                if hp_ratio < 0.45:
-                    value -= 130
-                elif hp_ratio < 0.72:
-                    value -= 80
-                elif hp_ratio < 0.85:
-                    value -= 18
-                else:
-                    value += 24
-            if "rest" in text or "camp" in text:
-                value += 85 if hp_ratio < 0.45 else 38 if hp_ratio < 0.65 else 10
-            if "shop" in text or "merchant" in text:
-                gold = int(state.get("player", {}).get("gold") or 0)
-                value += 30 if gold >= 120 else 16
-            if "monster" in text or "enemy" in text:
-                value += 12 if hp_ratio >= 0.55 else -20
-            if "treasure" in text or "chest" in text:
-                value += 18
-            if "event" in text or "unknown" in text or "?" in text:
-                value += 10 if hp_ratio > 0.55 else 8
-            return value
+            return self.map_node_score(choice, state)
         best_i, best = max(enumerate(choices), key=lambda row: score(row[1]))
         index = int(best.get("index", best_i))
+        self.record(
+            "route_scores",
+            scores=[round(score(c), 1) for c in choices],
+            choices=[{"index": c.get("index"), "type": self.map_node_type(c), "leads_to": c.get("leads_to")} for c in choices],
+            deck_power=round(self.deck_power_score(state), 1),
+            profile=self.profile(state),
+        )
         log(f"map choices scored: {[round(score(c), 1) for c in choices]} choosing {index} {best}")
         if not self.act("choose_map_node", state=state, index=index):
             return False
@@ -1145,6 +1235,7 @@ class Pilot:
             self.wait_for_state_change(before)
             return True
         remove_mode = any(word in prompt for word in ("remove", "transform", "exhaust", "discard"))
+        upgrade_mode = "upgrade" in prompt or n(state.get("screen_type")) == "upgrade_select"
         add_mode = "add to your deck" in prompt or "to add" in prompt
         def badness(card: Json) -> float:
             name = card_name(card)
@@ -1161,7 +1252,7 @@ class Pilot:
         candidates = [card for card in cards if int(card.get("index", -1)) not in selected_indexes]
         if not candidates:
             return False
-        if add_mode:
+        if add_mode or upgrade_mode:
             idx = int(max(candidates, key=lambda card: self.card_reward_score(card, state)).get("index", 0))
         else:
             idx = int((max if remove_mode else min)(candidates, key=badness).get("index", 0))
@@ -1174,7 +1265,8 @@ class Pilot:
     def hand_select(self, state: Json) -> bool:
         before = state
         cards = state.get("cards", [])
-        if state.get("selected_cards") and state.get("can_confirm"):
+        prompt = n(state.get("prompt"))
+        if state.get("can_confirm") and (state.get("selected_cards") or "confirm" in prompt):
             if not self.act("combat_confirm_selection", state=state):
                 return False
             self.wait_for_state_change(before)
