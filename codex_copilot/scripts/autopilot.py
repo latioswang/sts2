@@ -402,6 +402,8 @@ class Pilot:
         self.last_action_key: tuple[Any, ...] | None = None
         self.same_action_count = 0
         self.card_selection_memory: dict[tuple[Any, ...], set[int]] = {}
+        self.known_deck: list[Json] = []
+        self.picked_cards: list[Json] = []
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         self.action_log_path = ROOT / "logs" / f"autopilot-{stamp}.jsonl"
         self.action_log_path.parent.mkdir(exist_ok=True)
@@ -424,6 +426,68 @@ class Pilot:
         row = {"ts": datetime.now().isoformat(timespec="seconds"), "event": event, **data}
         with self.action_log_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+
+    def update_deck_memory(self, state: Json) -> None:
+        cards = deck_cards_from_state(state)
+        if cards:
+            self.known_deck = cards
+
+    def profile(self, state: Json | None = None) -> Json:
+        if state is not None:
+            self.update_deck_memory(state)
+        return deck_profile(self.known_deck + self.picked_cards)
+
+    def card_reward_score(self, card: Json, state: Json) -> float:
+        score = reward_card_score(card, state)
+        profile = self.profile(state)
+        ctx = state.get("context", {})
+        act = int(ctx.get("act") or state.get("run", {}).get("act") or 1)
+        floor = int(ctx.get("floor") or state.get("run", {}).get("floor") or 1)
+        hp = int(state.get("player", {}).get("hp") or 0)
+        max_hp = max(1, int(state.get("player", {}).get("max_hp") or 1))
+        hp_ratio = hp / max_hp
+        name = card_name(card)
+        text = card_text(card)
+        ctype = card_type(card)
+
+        if is_frontload_attack(card):
+            if act == 1 and floor <= 8:
+                score += 32
+            elif profile["frontload_count"] < 4:
+                score += 16
+        if has_aoe(card):
+            score += 18 if profile["aoe_count"] == 0 else 8
+            if act >= 2:
+                score += 10
+        if block(card) > 0:
+            if hp_ratio < 0.55:
+                score += 24
+            if profile["block_count"] < max(4, profile["size"] // 4):
+                score += 18
+        if "draw" in text:
+            score += 24 if profile["draw_count"] == 0 else 10
+        if is_scaling(card):
+            if act >= 2 or floor >= 10:
+                score += 32 if profile["scaling_count"] == 0 else 12
+            elif profile["frontload_count"] >= 3:
+                score += 16
+            else:
+                score -= 8
+        if "weak" in text:
+            score += 18
+        if "vulnerable" in text:
+            score += 12 if profile["frontload_count"] >= 3 else 20
+        if "exhaust" in text and any(name in profile["names"] for name in ("dark embrace", "feel no pain", "charon's ashes")):
+            score += 18
+        if "lose" in text and "hp" in text and hp_ratio < 0.55:
+            score -= 28
+        if profile["size"] >= 22 and score < 70:
+            score -= 18
+        if profile["names"].count(name) >= 2 and name not in {"shrug it off", "pommel strike", "true grit"}:
+            score -= 14
+        if ctype == "skill" and profile["attack_count"] < 6 and act == 1:
+            score -= 10
+        return score
 
     def act(self, action: str, state: Json | None = None, **payload: Any) -> bool:
         if state is not None:
@@ -553,6 +617,7 @@ class Pilot:
                     log("blocked: bridge failed 3 times; use screenshot/UI fallback")
                     return 5
                 continue
+            self.update_deck_memory(state)
             sig = self.state_sig(state)
             if sig == last_sig:
                 repeated_sig_count += 1
@@ -845,7 +910,7 @@ class Pilot:
                 self.wait_for_state_change(before)
                 return True
             return False
-        scored = [(reward_card_score(card, state), int(card.get("index", i)), card) for i, card in enumerate(cards)]
+        scored = [(self.card_reward_score(card, state), int(card.get("index", i)), card) for i, card in enumerate(cards)]
         scored.sort(reverse=True, key=lambda row: row[0])
         best_score, best_idx, best = scored[0]
         log("card_reward scores: " + ", ".join(f"{card_name(c)}={s:.1f}" for s, _, c in scored))
@@ -853,6 +918,7 @@ class Pilot:
             if not self.act("skip_card_reward", state=state):
                 return False
         else:
+            self.picked_cards.append(best)
             if not self.act("select_card_reward", state=state, card_index=best_idx):
                 return False
         self.wait_for_state_change(before)
@@ -994,9 +1060,12 @@ class Pilot:
                 if cat == "relic":
                     value += 45
                 if cat == "card":
-                    value += reward_card_score(item.get("card", item), state)
+                    value += self.card_reward_score(item.get("card", item), state)
                 if cat == "potion":
-                    value += 16
+                    if self.low_hp(state, 0.65) or n(state.get("room_type")) in {"elite", "boss"}:
+                        value += 34
+                    else:
+                        value += 18
                 value -= int(item.get("price") or 0) * 0.08
                 if "injury" in text or "curse" in text:
                     value += 20
@@ -1086,14 +1155,14 @@ class Pilot:
                 value += 45
             if name == "defend":
                 value += 25
-            value -= reward_card_score(card, state) * 0.1
+            value -= self.card_reward_score(card, state) * 0.1
             return value
         selected_indexes = {int(c.get("index")) for c in selected if c.get("index") is not None} | remembered
         candidates = [card for card in cards if int(card.get("index", -1)) not in selected_indexes]
         if not candidates:
             return False
         if add_mode:
-            idx = int(max(candidates, key=lambda card: reward_card_score(card, state)).get("index", 0))
+            idx = int(max(candidates, key=lambda card: self.card_reward_score(card, state)).get("index", 0))
         else:
             idx = int((max if remove_mode else min)(candidates, key=badness).get("index", 0))
         remembered.add(idx)
