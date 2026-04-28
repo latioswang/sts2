@@ -34,6 +34,7 @@ ROOM_TRANSITION_ACTIONS = {
     "claim_treasure_relic",
     "select_relic",
 }
+COMBAT_SUPPORT_ACTIONS = {"use_potion"}
 
 
 GOOD_CARDS = {
@@ -57,9 +58,25 @@ GOOD_CARDS = {
     "iron wave": 52,
     "headbutt": 50,
     "bloodletting": 50,
+    "seeing red": 54,
+    "dismantle": 58,
+    "dominate": 66,
+    "evil eye": 62,
+    "molten fist": 54,
+    "setup strike": 56,
+    "colossus": 66,
+    "cruelty": 72,
+    "pyre": 78,
+    "reaper": 82,
+    "immolate": 80,
+    "fiend fire": 78,
+    "feel no pain": 70,
+    "power through": 64,
+    "metallicize": 60,
 }
 
 BAD_CARD_WORDS = ("injury", "wound", "burn", "dazed", "void", "slimed", "curse")
+STARTER_CARD_NAMES = {"strike", "defend", "bash"}
 
 
 def n(text: object) -> str:
@@ -92,6 +109,10 @@ def damage(card: Json) -> int:
         base *= 2
     if "3 times" in text:
         base *= 3
+    if "4 times" in text:
+        base *= 4
+    if "all enemies" in text:
+        base = int(base * 1.35)
     return base
 
 
@@ -163,13 +184,87 @@ def should_play(card: Json, state: Json) -> bool:
     if any(word == name for word in BAD_CARD_WORDS):
         return False
     if ctype == "power":
-        return True
+        return incoming_damage(state) < int(state.get("player", {}).get("hp") or 0) or "block" in text
     if damage(card) > 0:
         return True
     need_block = max(0, incoming_damage(state) - int(state.get("player", {}).get("block") or 0))
     if block(card) > 0 and (need_block > 0 or not any(damage(c) for c in state.get("hand", []) if c.get("can_play"))):
         return True
-    return any(word in text for word in ("draw", "strength", "weak", "vulnerable", "exhaust"))
+    return any(word in text for word in ("draw", "strength", "weak", "vulnerable", "exhaust", "upgrade"))
+
+
+def card_names(cards: list[Json]) -> list[str]:
+    return [card_name(card) for card in cards]
+
+
+def is_bad_card(card: Json) -> bool:
+    name = card_name(card)
+    ctype = card_type(card)
+    return any(word == name for word in BAD_CARD_WORDS) or ctype in {"status", "curse"}
+
+
+def is_starter(card: Json) -> bool:
+    return card_name(card).replace("+", "") in STARTER_CARD_NAMES
+
+
+def has_aoe(card: Json) -> bool:
+    text = card_text(card)
+    return "all enemies" in text or n(card.get("target_type")) == "allenemies"
+
+
+def is_scaling(card: Json) -> bool:
+    text = card_text(card)
+    ctype = card_type(card)
+    name = card_name(card)
+    return (
+        ctype == "power"
+        or "strength" in text
+        or "at the start of your turn" in text
+        or name in {"demon form", "inflame", "pyre", "brimstone", "cruelty", "feel no pain", "dark embrace"}
+    )
+
+
+def is_frontload_attack(card: Json) -> bool:
+    return card_type(card) == "attack" and damage(card) >= 9 and card_cost(card) <= 2
+
+
+def deck_cards_from_state(state: Json) -> list[Json]:
+    player = state.get("player", {})
+    cards: list[Json] = []
+    for key in ("hand", "draw_pile", "discard_pile", "exhaust_pile"):
+        for card in player.get(key, []) or []:
+            if not is_bad_card(card):
+                cards.append(card)
+    return cards
+
+
+def deck_profile(cards: list[Json]) -> Json:
+    names = card_names(cards)
+    attacks = [card for card in cards if card_type(card) == "attack"]
+    blocks = [card for card in cards if block(card) > 0]
+    draw_cards = [card for card in cards if "draw" in card_text(card)]
+    scaling = [card for card in cards if is_scaling(card)]
+    aoe_cards = [card for card in cards if has_aoe(card)]
+    frontload = [card for card in cards if is_frontload_attack(card)]
+    return {
+        "size": len(cards),
+        "names": names,
+        "attack_count": len(attacks),
+        "block_count": len(blocks),
+        "draw_count": len(draw_cards),
+        "scaling_count": len(scaling),
+        "aoe_count": len(aoe_cards),
+        "frontload_count": len(frontload),
+        "strike_count": sum(1 for name in names if name == "strike"),
+        "defend_count": sum(1 for name in names if name == "defend"),
+        "starter_count": sum(1 for card in cards if is_starter(card)),
+        "avg_attack_damage": sum(damage(card) for card in attacks) / max(1, len(attacks)),
+        "block_per_block_card": sum(block(card) for card in blocks) / max(1, len(blocks)),
+    }
+
+
+def attack_intensity(state: Json) -> int:
+    return sum(enemy_hp(enemy) for enemy in live_enemies(state))
 
 
 def combat_card_score(card: Json, state: Json) -> float:
@@ -306,6 +401,7 @@ class Pilot:
         self.bridge_failures = 0
         self.last_action_key: tuple[Any, ...] | None = None
         self.same_action_count = 0
+        self.card_selection_memory: dict[tuple[Any, ...], set[int]] = {}
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         self.action_log_path = ROOT / "logs" / f"autopilot-{stamp}.jsonl"
         self.action_log_path.parent.mkdir(exist_ok=True)
@@ -351,13 +447,22 @@ class Pilot:
             self.record("bridge_action_failed", action=action, error=str(exc), failures=self.bridge_failures)
             return False
         settle = TRANSITION_SETTLE_SECONDS if action in ROOM_TRANSITION_ACTIONS else ACTION_SETTLE_SECONDS
+        if action in COMBAT_SUPPORT_ACTIONS:
+            settle = max(settle, 1.0)
         time.sleep(max(self.delay, settle))
         return True
 
     def state_sig(self, state: Json) -> tuple[Any, ...]:
-        battle = state.get("battle", {})
-        player = battle.get("player", {})
-        hand = tuple((c.get("index"), c.get("id"), c.get("can_play")) for c in player.get("hand", []))
+        player = state.get("player", {})
+        hand = tuple(
+            (
+                c.get("index"),
+                c.get("id") or c.get("card_id") or card_name(c),
+                c.get("can_play"),
+                c.get("cost") or c.get("card_cost"),
+            )
+            for c in state.get("hand", [])
+        )
         enemies = tuple(
             (
                 e.get("entity_id"),
@@ -365,7 +470,7 @@ class Pilot:
                 e.get("block"),
                 tuple((i.get("type"), i.get("title"), i.get("description")) for i in e.get("intents", [])),
             )
-            for e in battle.get("enemies", [])
+            for e in state.get("enemies", [])
         )
         decision = state.get("decision")
         decision_payload: object
@@ -410,12 +515,12 @@ class Pilot:
             state.get("run", {}).get("act"),
             state.get("run", {}).get("floor"),
             state.get("run", {}).get("ascension"),
-            battle.get("round"),
-            battle.get("turn"),
-            battle.get("is_play_phase"),
+            state.get("round"),
+            state.get("turn"),
+            state.get("is_play_phase"),
             player.get("hp"),
             player.get("block"),
-            player.get("energy"),
+            state.get("energy") if state.get("energy") is not None else player.get("energy"),
             player.get("gold"),
             hand,
             enemies,
@@ -488,20 +593,19 @@ class Pilot:
         current_ascension = state.get("run", {}).get("ascension")
         if int(current_ascension or 0) == 0 and self.target_ascension > 0:
             ctx = state.get("context", {})
-            if int(ctx.get("floor") or 0) <= 1:
-                log(
-                    f"requested ascension {self.requested_target_ascension}, but the profile/game "
-                    "forced ascension 0; continuing at ascension 0 to unlock higher levels"
-                )
-                self.record(
-                    "ascension_fallback",
-                    requested=self.requested_target_ascension,
-                    actual=current_ascension,
-                    context=ctx,
-                )
-                self.target_ascension = 0
-                self.must_abandon_save = False
-                return False
+            log(
+                f"requested ascension {self.requested_target_ascension}, but the profile/game "
+                "forced ascension 0; continuing at ascension 0 to unlock higher levels"
+            )
+            self.record(
+                "ascension_fallback",
+                requested=self.requested_target_ascension,
+                actual=current_ascension,
+                context=ctx,
+            )
+            self.target_ascension = 0
+            self.must_abandon_save = False
+            return False
         return current_ascension is not None and int(current_ascension) != self.target_ascension
 
     def finish_code(self, state: Json) -> int:
@@ -551,6 +655,9 @@ class Pilot:
     def combat_sequence_score(self, sequence: tuple[Json, ...], state: Json) -> float:
         incoming = incoming_damage(state)
         current_block = int(state.get("player", {}).get("block") or 0)
+        hp = int(state.get("player", {}).get("hp") or 0)
+        max_hp = max(1, int(state.get("player", {}).get("max_hp") or 1))
+        hp_ratio = hp / max_hp
         target = target_enemy(state)
         target_hp = enemy_hp(target) if target else 999
         total_damage = 0
@@ -567,19 +674,63 @@ class Pilot:
         unblocked = max(0, incoming - total_block)
         lethal_bonus = 90 if target and total_damage >= target_hp else 0
         overblock_penalty = max(0, total_block - incoming - 8) * (0.8 if incoming else 1.5)
+        block_weight = 6.0 if hp_ratio < 0.35 else 4.0
+        leak_penalty = 18.0 if hp_ratio < 0.35 else 8.0
         return (
             total_damage * 3.4
-            + mitigated * 4.0
+            + mitigated * block_weight
             + utility
             + lethal_bonus
             + spent * 1.2
-            - unblocked * 8.0
+            - unblocked * leak_penalty
             - overblock_penalty
         )
 
+    def choose_emergency_potion(self, state: Json) -> tuple[Json, Json] | None:
+        incoming = incoming_damage(state)
+        player = state.get("player", {})
+        hp = int(player.get("hp") or 0)
+        block_now = int(player.get("block") or 0)
+        room_type = n(state.get("room_type"))
+        serious_fight = room_type in {"boss", "elite"} or hp <= 30
+        target = target_enemy(state)
+        playable = [card for card in state.get("hand", []) if card.get("can_play")]
+        for potion in player.get("potions", []):
+            if not potion.get("can_use_in_combat", True):
+                continue
+            text = card_text(potion)
+            name = card_name(potion)
+            if serious_fight and ("extra time" in text or "duplicator" in name):
+                if any(damage(card) >= 9 or utility_score(card) >= 22 for card in playable):
+                    return potion, {}
+            if serious_fight and ("weak" in text or "vulnerable" in text):
+                payload: Json = {}
+                if n(potion.get("target_type")) in {"anyenemy", "enemy"} and target:
+                    payload["target"] = target["entity_id"]
+                return potion, payload
+        leak = max(0, incoming - block_now)
+        if leak <= 0:
+            return None
+        hand_block = sum(block(card) for card in state.get("hand", []) if card.get("can_play"))
+        hp_ratio = hp / max(1, int(player.get("max_hp") or 1))
+        if leak + max(0, leak - hand_block) < hp and hp_ratio >= 0.30:
+            return None
+        for potion in player.get("potions", []):
+            text = card_text(potion)
+            if not potion.get("can_use_in_combat", True):
+                continue
+            if "gain 12 block" in text or ("block" in text and first_number(text) >= 10):
+                return potion, {}
+        if target:
+            for potion in player.get("potions", []):
+                text = card_text(potion)
+                if "weak" in text and potion.get("can_use_in_combat", True):
+                    return potion, {"target": target["entity_id"]}
+        return None
+
     def step(self, state: Json) -> bool | str:
         decision = state.get("decision")
-        if self.must_abandon_save and decision != "menu":
+        if self.must_abandon_save and decision not in {"menu", "game_over"}:
             log("blocked: active run needs abandonment; relaunch to recover instead of using return_to_main_menu")
             self.record("blocked_active_abandon", decision=decision, context=state.get("context", {}))
             return False
@@ -622,8 +773,11 @@ class Pilot:
             log(f"game_over screen={state.get('screen_type')} options={state.get('options')}")
             if self.finish_code(state) == 0 and not self.is_wrong_active_ascension(state):
                 return "done"
-            self.must_abandon_save = True
-            self.act("return_to_main_menu", state=state)
+            if state.get("can_return_to_main_menu", True):
+                self.act("return_to_main_menu", state=state)
+            else:
+                log("game_over cannot return to menu yet; waiting")
+                time.sleep(max(self.delay, 1.0))
             return True
         if decision == "unknown":
             log("unknown bridge state; waiting for room/screen to finish loading")
@@ -638,6 +792,15 @@ class Pilot:
         if not state.get("is_play_phase", False):
             log("combat is not in play phase; waiting for enemy/animation transition")
             time.sleep(max(self.delay, ACTION_SETTLE_SECONDS))
+            self.wait_for_state_change(before)
+            return True
+        potion_choice = self.choose_emergency_potion(state)
+        if potion_choice:
+            potion, extra = potion_choice
+            payload = {"slot": int(potion.get("slot", 0)), **extra}
+            log(f"potion plan: {card_name(potion)} {payload}")
+            if not self.act("use_potion", state=state, **payload):
+                return False
             self.wait_for_state_change(before)
             return True
         card = self.choose_combat_card(state)
@@ -746,6 +909,11 @@ class Pilot:
             self.wait_for_state_change(before)
             return True
         options = state.get("options", [])
+        if not options:
+            log(f"event {state.get('event_name')} has no options yet; waiting")
+            time.sleep(max(self.delay, 1.0))
+            self.wait_for_state_change(before)
+            return True
         enabled = [(i, o) for i, o in enumerate(options) if o.get("enabled", True)]
         if not enabled:
             return False
@@ -784,6 +952,11 @@ class Pilot:
         if not options and state.get("can_proceed"):
             if not self.act("proceed", state=state):
                 return False
+            self.wait_for_state_change(before)
+            return True
+        if not options:
+            log("rest site has no options yet; waiting for room transition")
+            time.sleep(max(self.delay, 1.0))
             self.wait_for_state_change(before)
             return True
         hp = int(state.get("player", {}).get("hp") or 0)
@@ -857,11 +1030,21 @@ class Pilot:
                 return False
             self.wait_for_state_change(before)
             return True
+        if not relics:
+            log("empty treasure state without proceed; waiting for chest/room transition")
+            time.sleep(max(self.delay, 1.0))
+            self.wait_for_state_change(before)
+            return True
         return False
 
     def card_select(self, state: Json) -> bool:
         before = state
         cards = state.get("cards", [])
+        memory_key = self.state_sig(state)
+        remembered = self.card_selection_memory.setdefault(memory_key, set())
+        for card in selected_cards(state):
+            if card.get("index") is not None:
+                remembered.add(int(card["index"]))
         if not cards:
             if state.get("can_confirm"):
                 if not self.act("confirm_selection", state=state):
@@ -887,6 +1070,11 @@ class Pilot:
                 return False
             self.wait_for_state_change(before)
             return True
+        if len(remembered) >= required:
+            log(f"card_select selected {sorted(remembered)} but bridge state has not advanced; waiting for transition")
+            time.sleep(max(self.delay, ACTION_SETTLE_SECONDS))
+            self.wait_for_state_change(before)
+            return True
         remove_mode = any(word in prompt for word in ("remove", "transform", "exhaust", "discard"))
         add_mode = "add to your deck" in prompt or "to add" in prompt
         def badness(card: Json) -> float:
@@ -900,7 +1088,7 @@ class Pilot:
                 value += 25
             value -= reward_card_score(card, state) * 0.1
             return value
-        selected_indexes = {int(c.get("index")) for c in selected if c.get("index") is not None}
+        selected_indexes = {int(c.get("index")) for c in selected if c.get("index") is not None} | remembered
         candidates = [card for card in cards if int(card.get("index", -1)) not in selected_indexes]
         if not candidates:
             return False
@@ -908,6 +1096,7 @@ class Pilot:
             idx = int(max(candidates, key=lambda card: reward_card_score(card, state)).get("index", 0))
         else:
             idx = int((max if remove_mode else min)(candidates, key=badness).get("index", 0))
+        remembered.add(idx)
         if not self.act("select_card", state=state, index=idx):
             return False
         self.wait_for_state_change(before)
