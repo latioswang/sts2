@@ -1,0 +1,164 @@
+[
+  {
+    "id": "necro-card-reward",
+    "label": "Necrobinder · early Act 1 card reward",
+    "state": {
+      "character": "necrobinder",
+      "nextDecision": "card_reward",
+      "act": 1,
+      "floor": 5,
+      "gold": 82,
+      "hpCurrent": 43,
+      "hpMax": 72,
+      "boss": "unknown",
+      "choiceOptions": [
+        "Bone Shards",
+        "Countdown",
+        "Danse Macabre",
+        "Skip"
+      ],
+      "deck": [
+        "Strike",
+        "Strike",
+        "Strike",
+        "Strike",
+        "Strike",
+        "Defend",
+        "Defend",
+        "Defend",
+        "Defend",
+        "Bodyguard",
+        "Afterlife",
+        "Borrowed Time"
+      ],
+      "relics": [
+        "Bone Charm [survival, block]"
+      ],
+      "potions": [
+        "Weak potion [survival]"
+      ],
+      "mapBranches": [
+        "Safe: hallway, event, rest, boss",
+        "Greedy: elite, hallway, rest, boss"
+      ],
+      "notes": "I expect an elite before the boss if I take the greedy branch. Deck feels light on clean damage."
+    }
+  },
+  {
+    "id": "ironclad-route",
+    "label": "Ironclad · route discipline sample",
+    "state": {
+      "character": "ironclad",
+      "nextDecision": "route",
+      "act": 1,
+      "floor": 9,
+      "gold": 119,
+      "hpCurrent": 31,
+      "hpMax": 80,
+      "boss": "unknown",
+      "choiceOptions": [],
+      "deck": [
+        "Strike",
+        "Strike",
+        "Strike",
+        "Strike",
+        "Defend",
+        "Defend",
+        "Defend",
+        "Bash [frontload, vulnerable]",
+        "Shrug It Off [block, draw, stability]",
+        "Flex [strength, burst]",
+        "Wild Swing [frontload, attack]"
+      ],
+      "relics": [
+        "Ancient Coin",
+        "Starter Relic [tempo]"
+      ],
+      "potions": [
+        "Fire potion [frontload]"
+      ],
+      "mapBranches": [
+        "Safe: hallway, question, rest, shop, boss",
+        "Greedy: elite, hallway, elite, rest, boss",
+        "Balanced: hallway, elite, shop, rest, boss"
+      ],
+      "notes": "Would like to remove a Strike soon, but I am not sure if this deck is ready for double elite."
+    }
+  },
+  {
+    "id": "regent-rest-site",
+    "label": "Regent · rest vs smith sample",
+    "state": {
+      "character": "regent",
+      "nextDecision": "rest_site",
+      "act": 2,
+      "floor": 18,
+      "gold": 154,
+      "hpCurrent": 47,
+      "hpMax": 71,
+      "boss": "Act 2 boss in 4 floors",
+      "choiceOptions": [
+        "Rest",
+        "Smith"
+      ],
+      "deck": [
+        "Strike",
+        "Strike",
+        "Defend",
+        "Defend",
+        "Summon Forth",
+        "Astral Archive [stars, draw]",
+        "Royal Barrier [block, stability]",
+        "Starglass Workshop [forge, setup]",
+        "Comet Verdict [stars, payoff, aoe]"
+      ],
+      "relics": [
+        "Star Compass",
+        "Ancient Coin"
+      ],
+      "potions": [
+        "Energy potion [burst]"
+      ],
+      "mapBranches": [
+        "Current path: hallway, elite, hallway, boss"
+      ],
+      "notes": "Deck has payoff, but the next elite can still punish slow starts. I have one good upgrade target in Comet Verdict+."
+    }
+  },
+  {
+    "id": "defect-lookahead",
+    "label": "Defect · look-ahead priorities sample",
+    "state": {
+      "character": "defect",
+      "nextDecision": "current_plan",
+      "act": 2,
+      "floor": 20,
+      "gold": 96,
+      "hpCurrent": 38,
+      "hpMax": 67,
+      "boss": "Act 2 boss unknown",
+      "choiceOptions": [],
+      "deck": [
+        "Strike",
+        "Defend",
+        "Defend",
+        "Ball Lightning [orbs, frontload]",
+        "Cold Snap [orbs, block]",
+        "Glacier [orbs, block, stability]",
+        "Loop [orbs, setup]",
+        "Capacitor [orbs, setup]",
+        "Core Tune [focus, scaling]"
+      ],
+      "relics": [
+        "Orb Cell"
+      ],
+      "potions": [
+        "Dex potion [survival]"
+      ],
+      "mapBranches": [
+        "Current path: question, shop, elite, boss"
+      ],
+      "notes": "Feels close to a Focus deck, but I might still be light on frontload if the elite high-rolls."
+    }
+  }
+]

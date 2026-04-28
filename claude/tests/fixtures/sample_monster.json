@@ -1,0 +1,22 @@
+[
+  {
+    "id": "GREMLIN_NOB",
+    "name": "Gremlin Nob",
+    "type": "Elite",
+    "min_hp": 82,
+    "max_hp": 86,
+    "moves": [
+      {"id": "BELLOW", "name": "Bellow", "intent": "Buff"},
+      {"id": "RUSH", "name": "Rush", "intent": "Attack"},
+      {"id": "SKULL_BASH", "name": "Skull Bash", "intent": "AttackDebuff"}
+    ],
+    "damage_values": {"RUSH": 14, "SKULL_BASH": 6},
+    "attack_pattern": {
+      "type": "cycle",
+      "description": "Bellow turn 1, then Skull Bash on every odd turn and Rush on every even turn"
+    },
+    "encounters": [
+      {"encounter_id": "GREMLIN_NOB_ENC", "encounter_name": "Gremlin Nob", "room_type": "Elite", "act": "Act 1"}
+    ]
+  }
+]

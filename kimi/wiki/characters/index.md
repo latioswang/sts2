@@ -1,0 +1,5 @@
+- [The Defect Reference](characters/defect_reference.md)
+- [The Ironclad Reference](characters/ironclad_reference.md)
+- [The Necrobinder Reference](characters/necrobinder_reference.md)
+- [The Regent Reference](characters/regent_reference.md)
+- [The Silent Reference](characters/silent_reference.md)

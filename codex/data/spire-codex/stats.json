@@ -1,0 +1,23 @@
+{
+  "cards": 576,
+  "characters": 5,
+  "relics": 293,
+  "monsters": 115,
+  "potions": 63,
+  "enchantments": 22,
+  "encounters": 87,
+  "events": 66,
+  "powers": 259,
+  "keywords": 8,
+  "intents": 14,
+  "orbs": 5,
+  "afflictions": 8,
+  "modifiers": 16,
+  "achievements": 33,
+  "badges": 25,
+  "glossary": 28,
+  "epochs": 57,
+  "acts": 5,
+  "ascensions": 11,
+  "images": 2513
+}

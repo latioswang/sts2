@@ -1,0 +1,558 @@
+{
+  "generated_at": "2026-04-28T18:07:16.589Z",
+  "root": "kb",
+  "documents": [
+    {
+      "path": "kb/manual/bridge-control.md",
+      "title": "Bridge Control",
+      "slug": "bridge-control",
+      "type": "manual",
+      "status": "active",
+      "source": "",
+      "canonical_url": "",
+      "content_type": "",
+      "fetched_at": "",
+      "checksum": "97dcac931945ec6328ea47a16123da33b45d656090d868b2a0b1d15d5345bbc2",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Bridge Control"
+        },
+        {
+          "level": 2,
+          "title": "Verified Working Setup"
+        },
+        {
+          "level": 2,
+          "title": "Proof Of Success"
+        },
+        {
+          "level": 2,
+          "title": "Normal Operation"
+        },
+        {
+          "level": 2,
+          "title": "Troubleshooting"
+        }
+      ]
+    },
+    {
+      "path": "kb/manual/decision-priority.md",
+      "title": "Decision Priority",
+      "slug": "decision-priority",
+      "type": "manual",
+      "status": "active",
+      "source": "",
+      "canonical_url": "",
+      "content_type": "",
+      "fetched_at": "",
+      "checksum": "0cc40144fb815bfa4f14306cef29989e258ca56013b20ae377ef9a571e399416",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Decision Priority"
+        }
+      ]
+    },
+    {
+      "path": "kb/manual/lesson-policy.md",
+      "title": "Lesson Policy",
+      "slug": "lesson-policy",
+      "type": "manual",
+      "status": "active",
+      "source": "",
+      "canonical_url": "",
+      "content_type": "",
+      "fetched_at": "",
+      "checksum": "906d04cbf7ceda227d7eac88d7455a6906c4ad5c25e8de23aae0e20730a54944",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Lesson Policy"
+        }
+      ]
+    },
+    {
+      "path": "kb/manual/lookup-policy.md",
+      "title": "Lookup Policy",
+      "slug": "lookup-policy",
+      "type": "manual",
+      "status": "active",
+      "source": "",
+      "canonical_url": "",
+      "content_type": "",
+      "fetched_at": "",
+      "checksum": "926692675b18be8bf8315654caee3670658ed02dd8c549088039da649ff464c0",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Lookup Policy"
+        }
+      ]
+    },
+    {
+      "path": "kb/manual/play-loop.md",
+      "title": "Play Loop",
+      "slug": "play-loop",
+      "type": "manual",
+      "status": "active",
+      "source": "",
+      "canonical_url": "",
+      "content_type": "",
+      "fetched_at": "",
+      "checksum": "da596b197bc3f4d27fd7991b4ae6c7e429a39bd71b2f85a2df8678eb73886d51",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Play Loop"
+        }
+      ]
+    },
+    {
+      "path": "kb/manual/risk-policy.md",
+      "title": "Risk Policy",
+      "slug": "risk-policy",
+      "type": "manual",
+      "status": "active",
+      "source": "",
+      "canonical_url": "",
+      "content_type": "",
+      "fetched_at": "",
+      "checksum": "f5c7acf505fc0767193d3dba76adb7b91d2e6255e1632e64a2c5e09ddc4a42ac",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Risk Policy"
+        }
+      ]
+    },
+    {
+      "path": "kb/manual/screen-types.md",
+      "title": "Screen Types",
+      "slug": "screen-types",
+      "type": "manual",
+      "status": "active",
+      "source": "",
+      "canonical_url": "",
+      "content_type": "",
+      "fetched_at": "",
+      "checksum": "2bc06911bf52a7c057742df97ac73ab615e6a947e7d043c84d4d1f9d10e05202",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Screen Types"
+        }
+      ]
+    },
+    {
+      "path": "kb/README.md",
+      "title": "Knowledge Base",
+      "slug": "README",
+      "type": "",
+      "status": "",
+      "source": "",
+      "canonical_url": "",
+      "content_type": "",
+      "fetched_at": "",
+      "checksum": "d113a9708632d9e42058828458c21c00d1eda42d29029cf11c22c0a5aa360ff8",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Knowledge Base"
+        },
+        {
+          "level": 2,
+          "title": "Read Order"
+        },
+        {
+          "level": 2,
+          "title": "Maintenance"
+        }
+      ]
+    },
+    {
+      "path": "kb/wiki/current/slay-the-spire-2-cards.md",
+      "title": "Slay the Spire 2:Cards",
+      "slug": "slay-the-spire-2-cards",
+      "type": "wiki_page",
+      "status": "current",
+      "source": "wiki.gg",
+      "canonical_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3ACards",
+      "content_type": "cards",
+      "fetched_at": "2026-04-28T17:05:01.371Z",
+      "checksum": "5622928d197d4e652c756703c09e6a76a489a1a15776ff367896861ae3416962",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Slay the Spire 2:Cards"
+        },
+        {
+          "level": 2,
+          "title": "Contents"
+        },
+        {
+          "level": 2,
+          "title": "Card Types[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=1) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=1)]"
+        },
+        {
+          "level": 3,
+          "title": "Colorless[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=2) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=2)]"
+        },
+        {
+          "level": 2,
+          "title": "Card Rarity[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=3) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=3)]"
+        },
+        {
+          "level": 2,
+          "title": "Card Generation[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=4) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=4)]"
+        },
+        {
+          "level": 2,
+          "title": "Notes[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=5) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=5)]"
+        }
+      ]
+    },
+    {
+      "path": "kb/wiki/current/slay-the-spire-2-keywords.md",
+      "title": "Slay the Spire 2:Keywords",
+      "slug": "slay-the-spire-2-keywords",
+      "type": "wiki_page",
+      "status": "current",
+      "source": "wiki.gg",
+      "canonical_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3AKeywords",
+      "content_type": "mechanics",
+      "fetched_at": "2026-04-28T17:03:51.591Z",
+      "checksum": "f7c811147fc35486f5841f1bc97b367a51cefef5224cf87e0eab085bf2554588",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Slay the Spire 2:Keywords"
+        },
+        {
+          "level": 2,
+          "title": "Contents"
+        },
+        {
+          "level": 2,
+          "title": "Common[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=1) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=1)]"
+        },
+        {
+          "level": 3,
+          "title": "Block[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=2) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=2)]"
+        },
+        {
+          "level": 3,
+          "title": "Energy[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=3) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=3)]"
+        },
+        {
+          "level": 2,
+          "title": "Card Keywords[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=4) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=4)]"
+        },
+        {
+          "level": 3,
+          "title": "Eternal[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=5) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=5)]"
+        },
+        {
+          "level": 3,
+          "title": "Exhaust[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=6) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=6)]"
+        },
+        {
+          "level": 3,
+          "title": "Ethereal[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=7) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=7)]"
+        },
+        {
+          "level": 3,
+          "title": "Fatal[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=8) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=8)]"
+        },
+        {
+          "level": 3,
+          "title": "Innate[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=9) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=9)]"
+        },
+        {
+          "level": 3,
+          "title": "Retain[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=10) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=10)]"
+        },
+        {
+          "level": 3,
+          "title": "Replay[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=11) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=11)]"
+        },
+        {
+          "level": 3,
+          "title": "Unplayable[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=12) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=12)]"
+        },
+        {
+          "level": 2,
+          "title": "The Silent[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=13) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=13)]"
+        },
+        {
+          "level": 3,
+          "title": "Poison[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=14) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=14)]"
+        },
+        {
+          "level": 3,
+          "title": "Sly[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=15) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=15)]"
+        },
+        {
+          "level": 2,
+          "title": "Regent[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=16) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=16)]"
+        },
+        {
+          "level": 3,
+          "title": "Stars[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=17) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=17)]"
+        },
+        {
+          "level": 3,
+          "title": "Forge[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=18) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=18)]"
+        },
+        {
+          "level": 2,
+          "title": "Necrobinder[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=19) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=19)]"
+        },
+        {
+          "level": 3,
+          "title": "Doom[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=20) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=20)]"
+        },
+        {
+          "level": 3,
+          "title": "Summon[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=21) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=21)]"
+        },
+        {
+          "level": 2,
+          "title": "Defect[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=22) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=22)]"
+        },
+        {
+          "level": 3,
+          "title": "Channel[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=23) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=23)]"
+        },
+        {
+          "level": 3,
+          "title": "Evoke[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=24) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=24)]"
+        },
+        {
+          "level": 3,
+          "title": "Focus[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=25) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=25)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Lightning [Lighting Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Lightning)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=26) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=26)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Frost [Frost Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Frost?action=edit&redlink=1)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=27) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=27)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Dark [Dark Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Dark?action=edit&redlink=1)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=28) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=28)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Plasma [Plasma Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Plasma?action=edit&redlink=1)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=29) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=29)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Glass [Glass Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Glass)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=30) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=30)]"
+        },
+        {
+          "level": 2,
+          "title": "Energy[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=31) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=31)]"
+        },
+        {
+          "level": 2,
+          "title": "Characters[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=32) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=32)]"
+        }
+      ]
+    },
+    {
+      "path": "kb/wiki/history/2026-04-28/slay-the-spire-2-cards.md",
+      "title": "Slay the Spire 2:Cards",
+      "slug": "slay-the-spire-2-cards",
+      "type": "wiki_page",
+      "status": "current",
+      "source": "wiki.gg",
+      "canonical_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3ACards",
+      "content_type": "cards",
+      "fetched_at": "2026-04-28T17:05:01.371Z",
+      "checksum": "5622928d197d4e652c756703c09e6a76a489a1a15776ff367896861ae3416962",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Slay the Spire 2:Cards"
+        },
+        {
+          "level": 2,
+          "title": "Contents"
+        },
+        {
+          "level": 2,
+          "title": "Card Types[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=1) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=1)]"
+        },
+        {
+          "level": 3,
+          "title": "Colorless[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=2) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=2)]"
+        },
+        {
+          "level": 2,
+          "title": "Card Rarity[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=3) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=3)]"
+        },
+        {
+          "level": 2,
+          "title": "Card Generation[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=4) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=4)]"
+        },
+        {
+          "level": 2,
+          "title": "Notes[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?veaction=edit&section=5) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards?action=edit&section=5)]"
+        }
+      ]
+    },
+    {
+      "path": "kb/wiki/history/2026-04-28/slay-the-spire-2-keywords.md",
+      "title": "Slay the Spire 2:Keywords",
+      "slug": "slay-the-spire-2-keywords",
+      "type": "wiki_page",
+      "status": "current",
+      "source": "wiki.gg",
+      "canonical_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3AKeywords",
+      "content_type": "mechanics",
+      "fetched_at": "2026-04-28T17:03:51.591Z",
+      "checksum": "f7c811147fc35486f5841f1bc97b367a51cefef5224cf87e0eab085bf2554588",
+      "headings": [
+        {
+          "level": 1,
+          "title": "Slay the Spire 2:Keywords"
+        },
+        {
+          "level": 2,
+          "title": "Contents"
+        },
+        {
+          "level": 2,
+          "title": "Common[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=1) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=1)]"
+        },
+        {
+          "level": 3,
+          "title": "Block[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=2) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=2)]"
+        },
+        {
+          "level": 3,
+          "title": "Energy[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=3) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=3)]"
+        },
+        {
+          "level": 2,
+          "title": "Card Keywords[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=4) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=4)]"
+        },
+        {
+          "level": 3,
+          "title": "Eternal[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=5) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=5)]"
+        },
+        {
+          "level": 3,
+          "title": "Exhaust[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=6) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=6)]"
+        },
+        {
+          "level": 3,
+          "title": "Ethereal[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=7) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=7)]"
+        },
+        {
+          "level": 3,
+          "title": "Fatal[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=8) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=8)]"
+        },
+        {
+          "level": 3,
+          "title": "Innate[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=9) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=9)]"
+        },
+        {
+          "level": 3,
+          "title": "Retain[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=10) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=10)]"
+        },
+        {
+          "level": 3,
+          "title": "Replay[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=11) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=11)]"
+        },
+        {
+          "level": 3,
+          "title": "Unplayable[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=12) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=12)]"
+        },
+        {
+          "level": 2,
+          "title": "The Silent[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=13) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=13)]"
+        },
+        {
+          "level": 3,
+          "title": "Poison[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=14) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=14)]"
+        },
+        {
+          "level": 3,
+          "title": "Sly[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=15) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=15)]"
+        },
+        {
+          "level": 2,
+          "title": "Regent[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=16) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=16)]"
+        },
+        {
+          "level": 3,
+          "title": "Stars[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=17) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=17)]"
+        },
+        {
+          "level": 3,
+          "title": "Forge[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=18) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=18)]"
+        },
+        {
+          "level": 2,
+          "title": "Necrobinder[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=19) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=19)]"
+        },
+        {
+          "level": 3,
+          "title": "Doom[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=20) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=20)]"
+        },
+        {
+          "level": 3,
+          "title": "Summon[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=21) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=21)]"
+        },
+        {
+          "level": 2,
+          "title": "Defect[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=22) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=22)]"
+        },
+        {
+          "level": 3,
+          "title": "Channel[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=23) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=23)]"
+        },
+        {
+          "level": 3,
+          "title": "Evoke[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=24) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=24)]"
+        },
+        {
+          "level": 3,
+          "title": "Focus[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=25) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=25)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Lightning [Lighting Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Lightning)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=26) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=26)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Frost [Frost Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Frost?action=edit&redlink=1)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=27) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=27)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Dark [Dark Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Dark?action=edit&redlink=1)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=28) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=28)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Plasma [Plasma Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Plasma?action=edit&redlink=1)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=29) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=29)]"
+        },
+        {
+          "level": 3,
+          "title": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Glass [Glass Orb](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Glass)[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=30) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=30)]"
+        },
+        {
+          "level": 2,
+          "title": "Energy[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=31) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=31)]"
+        },
+        {
+          "level": 2,
+          "title": "Characters[edit](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?veaction=edit&section=32) | [edit source](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Keywords?action=edit&section=32)]"
+        }
+      ]
+    }
+  ]
+}

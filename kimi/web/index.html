@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STS2 Interactive KB</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --text2: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #238636;
+    --danger: #f85149;
+    --warn: #d29922;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: var(--accent);
+  }
+  .subtitle {
+    color: var(--text2);
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+  }
+  .field label {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 4px;
+  }
+  .field input, .field select, .field textarea {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--accent);
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+  }
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .char-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 4px;
+    color: var(--text2);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .char-btn:hover { border-color: var(--accent); color: var(--text); }
+  .char-btn.active {
+    background: rgba(88, 166, 255, 0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .combat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .output {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    min-height: 120px;
+    max-height: 600px;
+    overflow-y: auto;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  button:hover { opacity: 0.85; }
+  button.secondary {
+    background: var(--bg3);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  button.secondary:hover { border-color: var(--accent); }
+  button.danger { background: var(--danger); }
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .hint {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 6px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent2);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; }
+  .toast.error { background: var(--danger); }
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .deck-area { min-height: 120px; }
+  .model-override {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text2);
+  }
+  .model-override input {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: var(--text);
+    font-size: 12px;
+    width: 180px;
+    margin-left: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🗡️ STS2 Interactive KB</h1>
+  <div class="subtitle">Fill your run state, ask a question, get AI advice using the local KB.</div>
+
+  <!-- Character -->
+  <div class="panel">
+    <div class="panel-title">Character</div>
+    <div class="char-grid" id="charGrid">
+      <div class="char-btn active" data-char="Ironclad">Ironclad</div>
+      <div class="char-btn" data-char="Silent">Silent</div>
+      <div class="char-btn" data-char="Necrobinder">Necrobinder</div>
+      <div class="char-btn" data-char="Regent">Regent</div>
+      <div class="char-btn" data-char="Defect">Defect</div>
+    </div>
+  </div>
+
+  <!-- Run Header -->
+  <div class="panel">
+    <div class="panel-title">Run Header</div>
+    <div class="grid">
+      <div class="field"><label>Screen</label><select id="screen"><option>Map</option><option>Combat</option><option>Reward</option><option>Shop</option><option>Event</option><option>Campfire</option><option>Boss</option><option>Neow</option></select></div>
+      <div class="field"><label>Floor</label><input type="text" id="floor" value="0"></div>
+      <div class="field"><label>Act</label><select id="act"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      <div class="field"><label>Boss Seen</label><input type="text" id="bossSeen" placeholder="e.g. Guardian, Hexaghost"></div>
+    </div>
+  </div>
+
+  <!-- Resources -->
+  <div class="panel">
+    <div class="panel-title">Resources</div>
+    <div class="grid">
+      <div class="field"><label>HP</label><input type="text" id="hp" value="80 / 80"></div>
+      <div class="field"><label>Gold</label><input type="text" id="gold" value="99"></div>
+      <div class="field"><label>Potions</label><input type="text" id="potions" placeholder="e.g. Fire Potion, Block Potion"></div>
+      <div class="field"><label>Relics</label><input type="text" id="relics" placeholder="e.g. Burning Blood, Vajra"></div>
+    </div>
+  </div>
+
+  <!-- Character-Specific -->
+  <div class="panel" id="charResourcesPanel">
+    <div class="panel-title">Character Resources</div>
+    <div class="grid" id="charResources">
+      <div class="field" id="res-strength" style="display:none"><label>Strength</label><input type="text" id="strength" placeholder="0"></div>
+      <div class="field" id="res-osty" style="display:none"><label>Osty HP</label><input type="text" id="ostyHp" placeholder="—"></div>
+      <div class="field" id="res-doom" style="display:none"><label>Doom on Enemies</label><input type="text" id="doom" placeholder="—"></div>
+      <div class="field" id="res-souls" style="display:none"><label>Souls in Hand</label><input type="text" id="souls" placeholder="—"></div>
+      <div class="field" id="res-stars" style="display:none"><label>Stars</label><input type="text" id="stars" placeholder="0"></div>
+      <div class="field" id="res-minions" style="display:none"><label>Minions</label><input type="text" id="minions" placeholder="—"></div>
+      <div class="field" id="res-forge" style="display:none"><label>Forged Artifacts</label><input type="text" id="forge" placeholder="—"></div>
+      <div class="field" id="res-orbs" style="display:none"><label>Orbs Active</label><input type="text" id="orbs" placeholder="—"></div>
+      <div class="field" id="res-focus" style="display:none"><label>Focus</label><input type="text" id="focus" placeholder="0"></div>
+    </div>
+  </div>
+
+  <!-- Deck -->
+  <div class="panel">
+    <div class="panel-title">Deck</div>
+    <div class="field"><label>Card List (one per line, + for upgraded)</label><textarea class="deck-area" id="deck" placeholder="5 Strike
+4 Defend
+1 Bash"></textarea></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="field"><label>Card Count</label><input type="text" id="cardCount" value="10"></div>
+      <div class="field"><label>Upgrades</label><input type="text" id="upgrades" placeholder="e.g. Bash+"></div>
+      <div class="field"><label>Enchantments</label><input type="text" id="enchantments" placeholder="—"></div>
+      <div class="field"><label>Quest / Afflictions</label><input type="text" id="quest" placeholder="—"></div>
+    </div>
+  </div>
+
+  <!-- Map State -->
+  <div class="panel">
+    <div class="panel-title">Map State</div>
+    <div class="grid">
+      <div class="field"><label>Visible Elites</label><input type="text" id="visElites" placeholder="???"></div>
+      <div class="field"><label>Visible Shops</label><input type="text" id="visShops" placeholder="???"></div>
+      <div class="field"><label>Visible Campfires</label><input type="text" id="visCampfires" placeholder="???"></div>
+      <div class="field"><label>Visible ? Rooms</label><input type="text" id="visEvents" placeholder="???"></div>
+    </div>
+  </div>
+
+  <!-- Combat State -->
+  <div class="panel">
+    <div class="panel-title">Combat State (if in combat)</div>
+    <div class="combat-grid">
+      <div class="field"><label>Enemies</label><input type="text" id="enemies" placeholder="—"></div>
+      <div class="field"><label>Enemy Intents</label><input type="text" id="intents" placeholder="—"></div>
+      <div class="field"><label>Turn</label><input type="text" id="turn" value="—"></div>
+      <div class="field"><label>Energy</label><input type="text" id="energy" value="—"></div>
+      <div class="field"><label>Hand</label><input type="text" id="hand" placeholder="—"></div>
+      <div class="field"><label>Block</label><input type="text" id="block" value="—"></div>
+      <div class="field"><label>Draw / Discard / Exhaust</label><input type="text" id="piles" placeholder="— / — / —"></div>
+      <div class="field"><label>Buffs / Debuffs</label><input type="text" id="buffs" placeholder="—"></div>
+    </div>
+  </div>
+
+  <!-- Question -->
+  <div class="panel">
+    <div class="panel-title">Your Question</div>
+    <div class="field">
+      <textarea id="question" placeholder="e.g. Which card should I pick? Should I fight this elite? What's my play order this turn?"></textarea>
+    </div>
+    <div class="hint">Freeform — describe anything the structured fields don't capture.</div>
+    <div class="model-override">
+      Model override (optional):
+      <input type="text" id="modelOverride" placeholder="kimi-latest">
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="btn-row">
+    <button id="adviceBtn" onclick="getAdvice()">🚀 Get Advice</button>
+    <button class="secondary" onclick="loadSession()">📂 Load from session.md</button>
+    <button class="secondary" onclick="saveForm()">💾 Save</button>
+    <button class="secondary danger" onclick="clearForm()">Clear</button>
+  </div>
+
+  <!-- Output -->
+  <div class="panel" id="outputPanel" style="display:none">
+    <div class="panel-title">Advice</div>
+    <div id="adviceOutput" class="output"></div>
+    <div class="hint" id="metaHint"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+  const API_BASE = window.location.origin;
+
+  const charData = {
+    Ironclad: ['res-strength'],
+    Silent: ['res-strength'],
+    Necrobinder: ['res-osty','res-doom','res-souls'],
+    Regent: ['res-stars','res-minions','res-forge'],
+    Defect: ['res-orbs','res-focus']
+  };
+
+  function updateCharResources() {
+    const char = document.querySelector('.char-btn.active').dataset.char;
+    document.querySelectorAll('#charResources .field').forEach(el => el.style.display = 'none');
+    (charData[char] || []).forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.style.display = '';
+    });
+  }
+
+  document.getElementById('charGrid').addEventListener('click', e => {
+    if(!e.target.classList.contains('char-btn')) return;
+    document.querySelectorAll('.char-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    updateCharResources();
+  });
+
+  function gatherState() {
+    const char = document.querySelector('.char-btn.active').dataset.char;
+    const charResources = {};
+    (charData[char] || []).forEach(id => {
+      const input = document.getElementById(id)?.querySelector('input');
+      if(input) charResources[id] = input.value;
+    });
+    return {
+      character: char,
+      screen: document.getElementById('screen').value,
+      floor: document.getElementById('floor').value,
+      act: document.getElementById('act').value,
+      bossSeen: document.getElementById('bossSeen').value,
+      hp: document.getElementById('hp').value,
+      gold: document.getElementById('gold').value,
+      potions: document.getElementById('potions').value,
+      relics: document.getElementById('relics').value,
+      deck: document.getElementById('deck').value.trim(),
+      cardCount: document.getElementById('cardCount').value,
+      upgrades: document.getElementById('upgrades').value,
+      enchantments: document.getElementById('enchantments').value,
+      quest: document.getElementById('quest').value,
+      visElites: document.getElementById('visElites').value,
+      visShops: document.getElementById('visShops').value,
+      visCampfires: document.getElementById('visCampfires').value,
+      visEvents: document.getElementById('visEvents').value,
+      enemies: document.getElementById('enemies').value,
+      intents: document.getElementById('intents').value,
+      turn: document.getElementById('turn').value,
+      energy: document.getElementById('energy').value,
+      hand: document.getElementById('hand').value,
+      block: document.getElementById('block').value,
+      piles: document.getElementById('piles').value,
+      buffs: document.getElementById('buffs').value,
+      charResources: charResources,
+      question: document.getElementById('question').value.trim(),
+      model: document.getElementById('modelOverride').value.trim(),
+    };
+  }
+
+  async function getAdvice() {
+    const btn = document.getElementById('adviceBtn');
+    const output = document.getElementById('adviceOutput');
+    const panel = document.getElementById('outputPanel');
+    const meta = document.getElementById('metaHint');
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Consulting KB...';
+    output.textContent = '';
+    meta.textContent = '';
+    panel.style.display = '';
+
+    try {
+      const res = await fetch(`${API_BASE}/api/advice`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(gatherState())
+      });
+      const data = await res.json();
+      if(data.error) {
+        output.textContent = `Error: ${data.error}`;
+        showToast(data.error, true);
+      } else {
+        output.textContent = data.advice;
+        meta.textContent = `Articles consulted: ${data.articles_used} | Session updated: ${data.session_updated ? 'Yes' : 'No'}`;
+      }
+    } catch(e) {
+      output.textContent = `Error: ${e.message}\n\nMake sure the backend is running:\n  cd /Users/shuojie/Projects/sts2/kimi/web && source .venv/bin/activate && python app.py`;
+      showToast(e.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🚀 Get Advice';
+    }
+  }
+
+  function showToast(msg, isError) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.toggle('error', isError);
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); toast.classList.remove('error'); }, 2500);
+  }
+
+  function saveForm() {
+    localStorage.setItem('sts2_kb_state', JSON.stringify(gatherState()));
+    showToast('Saved!');
+  }
+
+  function loadForm() {
+    const raw = localStorage.getItem('sts2_kb_state');
+    if(!raw) return;
+    try {
+      const s = JSON.parse(raw);
+      document.querySelectorAll('.char-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.char === s.character);
+      });
+      updateCharResources();
+      if(s.screen) document.getElementById('screen').value = s.screen;
+      if(s.floor) document.getElementById('floor').value = s.floor;
+      if(s.act) document.getElementById('act').value = s.act;
+      if(s.bossSeen) document.getElementById('bossSeen').value = s.bossSeen;
+      if(s.hp) document.getElementById('hp').value = s.hp;
+      if(s.gold) document.getElementById('gold').value = s.gold;
+      if(s.potions) document.getElementById('potions').value = s.potions;
+      if(s.relics) document.getElementById('relics').value = s.relics;
+      if(s.deck) document.getElementById('deck').value = s.deck;
+      if(s.cardCount) document.getElementById('cardCount').value = s.cardCount;
+      if(s.upgrades) document.getElementById('upgrades').value = s.upgrades;
+      if(s.enchantments) document.getElementById('enchantments').value = s.enchantments;
+      if(s.quest) document.getElementById('quest').value = s.quest;
+      if(s.visElites) document.getElementById('visElites').value = s.visElites;
+      if(s.visShops) document.getElementById('visShops').value = s.visShops;
+      if(s.visCampfires) document.getElementById('visCampfires').value = s.visCampfires;
+      if(s.visEvents) document.getElementById('visEvents').value = s.visEvents;
+      if(s.enemies) document.getElementById('enemies').value = s.enemies;
+      if(s.intents) document.getElementById('intents').value = s.intents;
+      if(s.turn) document.getElementById('turn').value = s.turn;
+      if(s.energy) document.getElementById('energy').value = s.energy;
+      if(s.hand) document.getElementById('hand').value = s.hand;
+      if(s.block) document.getElementById('block').value = s.block;
+      if(s.piles) document.getElementById('piles').value = s.piles;
+      if(s.buffs) document.getElementById('buffs').value = s.buffs;
+      if(s.question) document.getElementById('question').value = s.question;
+      if(s.model) document.getElementById('modelOverride').value = s.model;
+      Object.entries(s.charResources || {}).forEach(([k,v]) => {
+        const input = document.getElementById(k)?.querySelector('input');
+        if(input) input.value = v;
+      });
+    } catch(e) {}
+  }
+
+  function clearForm() {
+    document.querySelectorAll('input, textarea, select').forEach(el => {
+      if(el.tagName === 'SELECT') el.selectedIndex = 0;
+      else el.value = '';
+    });
+    document.getElementById('act').value = '1';
+    document.getElementById('hp').value = '80 / 80';
+    document.getElementById('gold').value = '99';
+    document.getElementById('deck').value = '5 Strike\n4 Defend\n1 Bash';
+    document.getElementById('cardCount').value = '10';
+    document.getElementById('outputPanel').style.display = 'none';
+  }
+
+  function loadSession() {
+    const raw = prompt('Paste your session.md content here:');
+    if(!raw) return;
+    const get = (regex) => {
+      const m = raw.match(regex);
+      return m ? m[1].trim() : '';
+    };
+    const char = get(/\*\*Character:\*\*\s*(.+)/);
+    if(char) {
+      document.querySelectorAll('.char-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.char === char);
+      });
+      updateCharResources();
+    }
+    const screen = get(/\*\*Current screen:\*\*\s*(.+)/);
+    if(screen) document.getElementById('screen').value = screen.replace(/\/.*/, '').trim();
+    const floor = get(/\*\*Floor:\*\*\s*(.+)/);
+    if(floor) document.getElementById('floor').value = floor;
+    const act = get(/\*\*Act:\*\*\s*(.+)/);
+    if(act) document.getElementById('act').value = act.replace(/\/.*/, '').trim();
+    const hp = get(/\*\*HP:\*\*\s*(.+)/);
+    if(hp) document.getElementById('hp').value = hp;
+    const gold = get(/\*\*Gold:\*\*\s*(.+)/);
+    if(gold) document.getElementById('gold').value = gold;
+    const potions = get(/\*\*Potions:\*\*\s*(.+)/);
+    if(potions) document.getElementById('potions').value = potions;
+    const relics = get(/\*\*Relics:\*\*\s*([\s\S]*?)(?=\n\n|## |---)/);
+    if(relics) document.getElementById('relics').value = relics.replace(/\n/g, ', ').replace(/^-\s*/, '').trim();
+    const deckMatch = raw.match(/```text\n([\s\S]*?)```/);
+    if(deckMatch) {
+      document.getElementById('deck').value = deckMatch[1].trim();
+      const lines = deckMatch[1].trim().split('\n').filter(l => l.trim());
+      document.getElementById('cardCount').value = lines.length;
+    }
+    const question = get(/\*\*Question:\*\*\s*(.+)/);
+    if(question) document.getElementById('question').value = question;
+  }
+
+  let saveTimeout;
+  document.querySelectorAll('input, textarea, select').forEach(el => {
+    el.addEventListener('input', () => {
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(saveForm, 2000);
+    });
+  });
+
+  window.addEventListener('load', loadForm);
+</script>
+</body>
+</html>

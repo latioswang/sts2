@@ -1,0 +1,26 @@
+{
+  "title": "Spiremind Ground Truth Snapshot",
+  "source": {
+    "repo": "https://github.com/ptrlrd/spire-codex",
+    "apiBase": "https://spire-codex.com",
+    "language": "eng"
+  },
+  "fetchedAt": "2026-04-26T18:38:02.642Z",
+  "latestVersion": "",
+  "files": {
+    "cards": 576,
+    "characters": 5,
+    "relics": 293,
+    "potions": 63,
+    "monsters": 115,
+    "encounters": 87,
+    "events": 66,
+    "keywords": 8,
+    "orbs": 5,
+    "intents": 14,
+    "acts": 5,
+    "powers": 259,
+    "stats": 1,
+    "versions": 0
+  }
+}

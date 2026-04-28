@@ -1,0 +1,33 @@
+[
+  {
+    "id": "ABRASIVE",
+    "name": "Abrasive",
+    "description": "Gain 1 [gold]Dexterity[/gold].\nGain 4 [gold]Thorns[/gold].",
+    "cost": 3,
+    "type": "Power",
+    "rarity": "Rare",
+    "color": "silent",
+    "damage": null,
+    "block": null,
+    "powers_applied": [
+      {"power": "Thorns", "amount": 4},
+      {"power": "Dexterity", "amount": 1}
+    ],
+    "keywords": ["Sly"],
+    "upgrade_description": "Gain 1 [gold]Dexterity[/gold].\nGain 6 [gold]Thorns[/gold]."
+  },
+  {
+    "id": "STRIKE_NECROBINDER",
+    "name": "Strike",
+    "description": "Deal [red]6[/red] damage.",
+    "cost": 1,
+    "type": "Attack",
+    "rarity": "Starter",
+    "color": "necrobinder",
+    "damage": 6,
+    "block": null,
+    "powers_applied": [],
+    "keywords": [],
+    "upgrade_description": "Deal [red]9[/red] damage."
+  }
+]

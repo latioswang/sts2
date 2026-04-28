@@ -1,0 +1,14 @@
+{
+  "title": "Spiremind",
+  "description": "A local, inspectable Slay the Spire 2 knowledge base built from atomic strategy notes plus lightweight structured game data.",
+  "noteTypes": [
+    "decision_rule",
+    "route_rule",
+    "card_pick_rule",
+    "build_rule",
+    "boss_prep_rule",
+    "trap_rule"
+  ],
+  "legacyPatch": "Manual Snapshot · Early Access v0.103.x",
+  "legacySnapshotDate": "2026-04-27"
+}
