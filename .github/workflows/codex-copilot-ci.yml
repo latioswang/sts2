@@ -1,0 +1,60 @@
+name: codex-copilot-ci
+
+on:
+  pull_request:
+    paths:
+      - "codex_copilot/**"
+      - ".github/workflows/codex-copilot-ci.yml"
+  push:
+    branches:
+      - main
+      - "autopilot-*"
+      - "ship-*"
+    paths:
+      - "codex_copilot/**"
+      - ".github/workflows/codex-copilot-ci.yml"
+
+jobs:
+  verify:
+    name: Fast verification
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: codex_copilot
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: codex_copilot/vendor/cli-anything-sts2/setup.py
+
+      - name: Bootstrap Python environment
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -e "vendor/cli-anything-sts2[dev]"
+
+      - name: Compile Python sources
+        run: |
+          .venv/bin/python -m py_compile \
+            scripts/autopilot.py \
+            scripts/analyze_autopilot_logs.py \
+            scripts/ascension_climb_loop.py \
+            scripts/combat_simulator.py \
+            scripts/regression_from_logs.py \
+            scripts/replay_combat_decisions.py \
+            scripts/run_autopilot_batch.py \
+            scripts/simulate_combat_turns.py \
+            tests/test_combat_simulator.py
+
+      - name: Run focused unit tests
+        run: npm test
+
+      - name: Run bridge adapter tests
+        run: npm run bridge:test
+
+      - name: Run bounded autopilot regression
+        run: npm run autopilot:regress -- --latest 40 --max-states 40 --fail-under 50

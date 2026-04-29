@@ -2,8 +2,16 @@
 node_modules/
 .venv/
 .cache/
+.env
 .bridge/
 tmp/
 *.log
 logs/*.jsonl
 logs/*.md
+logs/**/*.jsonl
+logs/regression-*.json
+logs/batches/
+vendor/cli-anything-sts2/bridge/plugin/.dotnet-cli-home/
+vendor/cli-anything-sts2/bridge/plugin/bin/
+vendor/cli-anything-sts2/bridge/plugin/obj/
+vendor/cli-anything-sts2/bridge/plugin/out/

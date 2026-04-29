@@ -125,7 +125,7 @@ public static partial class BridgeMod
                     if (overlay is NCardRewardSelectionScreen cardScreen)
                     {
                         result["state_type"] = "card_reward";
-                        result["card_reward"] = BuildCardRewardState(cardScreen);
+                        result["card_reward"] = BuildCardRewardState(cardScreen, runState);
                     }
                     else if (overlay is NRewardsScreen rewardsScreen)
                     {
@@ -227,13 +227,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold,
-            };
+            state["player"] = BuildPlayerSummaryState(player);
         }
 
         state["screen_type"] = nameof(NGameOverScreen);
@@ -449,6 +443,7 @@ public static partial class BridgeMod
         }
 
         state["gold"] = player.Gold;
+        state["deck"] = BuildDeckCardList(player.Deck.Cards);
 
         // Powers (status effects)
         state["status"] = BuildPowersState(creature);
@@ -544,6 +539,45 @@ public static partial class BridgeMod
         return list;
     }
 
+    private static Dictionary<string, object?> BuildPlayerSummaryState(Player player, bool includePotionSlots = false)
+    {
+        var state = new Dictionary<string, object?>
+        {
+            ["character"] = SafeGetText(() => player.Character.Title),
+            ["hp"] = player.Creature.CurrentHp,
+            ["max_hp"] = player.Creature.MaxHp,
+            ["gold"] = player.Gold,
+            ["deck"] = BuildDeckCardList(player.Deck.Cards)
+        };
+        if (includePotionSlots)
+        {
+            state["potion_slots"] = player.PotionSlots.Count;
+            state["open_potion_slots"] = player.PotionSlots.Count(s => s == null);
+        }
+        return state;
+    }
+
+    private static List<Dictionary<string, object?>> BuildDeckCardList(IEnumerable<CardModel> cards)
+    {
+        var list = new List<Dictionary<string, object?>>();
+        int index = 0;
+        foreach (var card in cards)
+        {
+            list.Add(new Dictionary<string, object?>
+            {
+                ["index"] = index,
+                ["id"] = card.Id.Entry,
+                ["name"] = SafeGetText(() => card.Title),
+                ["type"] = card.Type.ToString(),
+                ["rarity"] = card.Rarity.ToString(),
+                ["is_upgraded"] = card.IsUpgraded,
+                ["floor_added"] = card.FloorAddedToDeck ?? 0
+            });
+            index++;
+        }
+        return list;
+    }
+
     private static Dictionary<string, object?> BuildEnemyState(Creature creature, Dictionary<string, int> entityCounts)
     {
         var monster = creature.Monster;
@@ -607,13 +641,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold
-            };
+            state["player"] = BuildPlayerSummaryState(player);
         }
 
         var eventModel = eventRoom.CanonicalEvent;
@@ -679,13 +707,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold
-            };
+            state["player"] = BuildPlayerSummaryState(player);
         }
 
         var options = new List<Dictionary<string, object?>>();
@@ -717,15 +739,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold,
-                ["potion_slots"] = player.PotionSlots.Count,
-                ["open_potion_slots"] = player.PotionSlots.Count(s => s == null)
-            };
+            state["player"] = BuildPlayerSummaryState(player, includePotionSlots: true);
         }
 
         var inventory = merchantRoom.Inventory;
@@ -830,17 +844,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            int totalSlots = player.PotionSlots.Count;
-            int openSlots = player.PotionSlots.Count(s => s == null);
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold,
-                ["potion_slots"] = totalSlots,
-                ["open_potion_slots"] = openSlots
-            };
+            state["player"] = BuildPlayerSummaryState(player, includePotionSlots: true);
         }
 
         var map = runState.Map;
@@ -956,17 +960,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            int totalSlots = player.PotionSlots.Count;
-            int openSlots = player.PotionSlots.Count(s => s == null);
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold,
-                ["potion_slots"] = totalSlots,
-                ["open_potion_slots"] = openSlots
-            };
+            state["player"] = BuildPlayerSummaryState(player, includePotionSlots: true);
         }
 
         // Reward items
@@ -1006,9 +1000,15 @@ public static partial class BridgeMod
         return state;
     }
 
-    private static Dictionary<string, object?> BuildCardRewardState(NCardRewardSelectionScreen cardScreen)
+    private static Dictionary<string, object?> BuildCardRewardState(NCardRewardSelectionScreen cardScreen, RunState runState)
     {
         var state = new Dictionary<string, object?>();
+
+        var player = LocalContext.GetMe(runState);
+        if (player != null)
+        {
+            state["player"] = BuildPlayerSummaryState(player, includePotionSlots: true);
+        }
 
         var cardHolders = FindAllSortedByPosition<NCardHolder>(cardScreen);
         var cards = new List<Dictionary<string, object?>>();
@@ -1069,13 +1069,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold
-            };
+            state["player"] = BuildPlayerSummaryState(player);
         }
 
         // Prompt text from UI label
@@ -1162,13 +1156,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold
-            };
+            state["player"] = BuildPlayerSummaryState(player);
         }
 
         state["prompt"] = "Choose a card.";
@@ -1288,13 +1276,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold
-            };
+            state["player"] = BuildPlayerSummaryState(player);
         }
 
         state["prompt"] = "Choose a relic.";
@@ -1332,13 +1314,7 @@ public static partial class BridgeMod
         var player = LocalContext.GetMe(runState);
         if (player != null)
         {
-            state["player"] = new Dictionary<string, object?>
-            {
-                ["character"] = SafeGetText(() => player.Character.Title),
-                ["hp"] = player.Creature.CurrentHp,
-                ["max_hp"] = player.Creature.MaxHp,
-                ["gold"] = player.Gold
-            };
+            state["player"] = BuildPlayerSummaryState(player);
         }
 
         var treasureUI = FindFirst<NTreasureRoom>(

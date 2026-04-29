@@ -25,9 +25,14 @@ npm run bridge:state
 npm run bridge:raw-state
 npm run sts2 -- --help
 npm run sts2 -- continue-game
-npm run sts2 -- start-game --character IRONCLAD --ascension 3
+npm run sts2 -- start-game --character IRONCLAD --ascension 0
 npm run sts2 -- play-card 0 --target ENEMY_0
 npm run sts2 -- end-turn
+npm run autopilot
+npm run autopilot:analyze -- --latest 10
+npm run autopilot:regress -- --json-out logs/regression-latest.json
+npm run autopilot:simulate -- --latest 10
+npm run autopilot:climb -- --target-ascension 0
 node scripts/sync_wiki_kb.mjs
 node scripts/rebuild_catalog.mjs
 node scripts/find_kb.mjs "Ironclad"
