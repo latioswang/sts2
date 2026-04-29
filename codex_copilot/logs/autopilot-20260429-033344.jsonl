@@ -1,0 +1,11 @@
+{"ts": "2026-04-29T03:33:44", "event": "state", "step": 1, "decision": "menu", "context": {"act": null, "floor": null, "ascension": null}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:33:44", "event": "abandon_saved_run_for_target_ascension", "requested": 3, "menu": {"screen": "main_menu", "can_continue_game": true, "can_abandon_game": true, "can_start_new_game": true}}
+{"ts": "2026-04-29T03:33:44", "event": "action", "action": "abandon_game", "payload": {}, "decision": "menu"}
+{"ts": "2026-04-29T03:33:45", "event": "state", "step": 2, "decision": "menu", "context": {"act": null, "floor": null, "ascension": null}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:33:45", "event": "abandon_saved_run_for_target_ascension", "requested": 3, "menu": {"screen": "main_menu", "can_continue_game": true, "can_abandon_game": true, "can_start_new_game": true}}
+{"ts": "2026-04-29T03:33:45", "event": "blocked_repeated_action", "action": "abandon_game", "payload": {}, "decision": "menu"}
+{"ts": "2026-04-29T03:33:45", "event": "state", "step": 3, "decision": "menu", "context": {"act": null, "floor": null, "ascension": null}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:33:45", "event": "abandon_saved_run_for_target_ascension", "requested": 3, "menu": {"screen": "main_menu", "can_continue_game": true, "can_abandon_game": true, "can_start_new_game": true}}
+{"ts": "2026-04-29T03:33:45", "event": "blocked_repeated_action", "action": "abandon_game", "payload": {}, "decision": "menu"}
+{"ts": "2026-04-29T03:33:45", "event": "state", "step": 4, "decision": "menu", "context": {"act": null, "floor": null, "ascension": null}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:33:45", "event": "blocked_stale_state", "decision": "menu", "context": {"act": null, "floor": null, "ascension": null}, "hp": null, "max_hp": null}

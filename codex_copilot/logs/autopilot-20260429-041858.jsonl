@@ -1,0 +1,6 @@
+{"ts": "2026-04-29T04:18:58", "event": "state", "step": 1, "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 0, "max_hp": 68}
+{"ts": "2026-04-29T04:18:58", "event": "action", "action": "return_to_main_menu", "payload": {}, "decision": "game_over"}
+{"ts": "2026-04-29T04:18:59", "event": "state", "step": 2, "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 0, "max_hp": 68}
+{"ts": "2026-04-29T04:19:00", "event": "state", "step": 3, "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 0, "max_hp": 68}
+{"ts": "2026-04-29T04:19:01", "event": "state", "step": 4, "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 0, "max_hp": 68}
+{"ts": "2026-04-29T04:19:01", "event": "blocked_stale_state", "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 0, "max_hp": 68}

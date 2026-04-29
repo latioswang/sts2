@@ -57,4 +57,4 @@ jobs:
         run: npm run bridge:test
 
       - name: Run bounded autopilot regression
-        run: npm run autopilot:regress -- --latest 40 --max-states 40 --fail-under 50
+        run: npm run autopilot:regress -- --latest 40 --max-states 40 --require-logs --fail-under 50

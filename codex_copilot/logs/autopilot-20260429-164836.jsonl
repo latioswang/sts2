@@ -1,0 +1,6 @@
+{"ts": "2026-04-29T16:48:36", "event": "state", "step": 1, "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 1}, "hp": 0, "max_hp": 70, "status": "step 1: game_over | act=1 floor=17 asc=1 | hp=0/70 | gold=170 | deck=22 | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T16:48:36", "event": "action", "action": "return_to_main_menu", "payload": {}, "decision": "game_over"}
+{"ts": "2026-04-29T16:48:37", "event": "state", "step": 2, "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 1}, "hp": 0, "max_hp": 70, "status": "step 2: game_over | act=1 floor=17 asc=1 | hp=0/70 | gold=170 | deck=22 | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T16:48:38", "event": "state", "step": 3, "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 1}, "hp": 0, "max_hp": 70, "status": "step 3: game_over | act=1 floor=17 asc=1 | hp=0/70 | gold=170 | deck=22 | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T16:48:39", "event": "state", "step": 4, "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 1}, "hp": 0, "max_hp": 70, "status": "step 4: game_over | act=1 floor=17 asc=1 | hp=0/70 | gold=170 | deck=22 | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T16:48:39", "event": "blocked_stale_state", "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 1}, "hp": 0, "max_hp": 70}

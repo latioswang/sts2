@@ -1,0 +1,51 @@
+{"ts": "2026-04-29T02:47:06", "event": "state", "step": 1, "decision": "combat_play", "context": {"act": 1, "floor": 15, "ascension": 0}, "hp": 56, "max_hp": 80}
+{"ts": "2026-04-29T02:47:06", "event": "combat_plan", "score": 216.6, "sequence": ["dismantle", "shrug it off", "strike"], "energy": 3, "incoming": 0}
+{"ts": "2026-04-29T02:47:06", "event": "action", "action": "play_card", "payload": {"card_index": 3, "target": "TWO_TAILED_RAT_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:06", "event": "state", "step": 2, "decision": "combat_play", "context": {"act": 1, "floor": 15, "ascension": 0}, "hp": 56, "max_hp": 80}
+{"ts": "2026-04-29T02:47:06", "event": "combat_plan", "score": 140.4, "sequence": ["thunderclap+"], "energy": 1, "incoming": 0}
+{"ts": "2026-04-29T02:47:06", "event": "action", "action": "play_card", "payload": {"card_index": 3, "target": "TWO_TAILED_RAT_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:07", "event": "state", "step": 3, "decision": "combat_rewards", "context": {"act": 1, "floor": 15, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:07", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T02:47:10", "event": "state", "step": 4, "decision": "combat_rewards", "context": {"act": 1, "floor": 15, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:10", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T02:47:12", "event": "state", "step": 5, "decision": "combat_rewards", "context": {"act": 1, "floor": 15, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:12", "event": "action", "action": "proceed", "payload": {}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T02:47:15", "event": "state", "step": 6, "decision": "rest_site", "context": {"act": 1, "floor": 16, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:15", "event": "action", "action": "choose_rest_option", "payload": {"index": 1}, "decision": "rest_site"}
+{"ts": "2026-04-29T02:47:18", "event": "state", "step": 7, "decision": "map_select", "context": {"act": 1, "floor": 16, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:18", "event": "action", "action": "choose_map_node", "payload": {"index": 0}, "decision": "map_select"}
+{"ts": "2026-04-29T02:47:20", "event": "state", "step": 8, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:20", "event": "combat_plan", "score": 128.0, "sequence": ["shrug it off", "setup strike+", "thunderclap+"], "energy": 3, "incoming": 2}
+{"ts": "2026-04-29T02:47:20", "event": "action", "action": "play_card", "payload": {"card_index": 2}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:21", "event": "state", "step": 9, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:21", "event": "combat_plan", "score": 69.4, "sequence": ["pommel strike+"], "energy": 1, "incoming": 2}
+{"ts": "2026-04-29T02:47:21", "event": "action", "action": "play_card", "payload": {"card_index": 3, "target": "SOUL_FYSH_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:22", "event": "state", "step": 10, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:22", "event": "action", "action": "end_turn", "payload": {}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:23", "event": "state", "step": 11, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:25", "event": "state", "step": 12, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:26", "event": "state", "step": 13, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:26", "event": "combat_plan", "score": 40.4, "sequence": ["evil eye", "defend"], "energy": 2, "incoming": 16}
+{"ts": "2026-04-29T02:47:26", "event": "action", "action": "play_card", "payload": {"card_index": 0}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:27", "event": "state", "step": 14, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:27", "event": "action", "action": "end_turn", "payload": {}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:28", "event": "state", "step": 15, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 62, "max_hp": 80}
+{"ts": "2026-04-29T02:47:29", "event": "state", "step": 16, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 59, "max_hp": 80}
+{"ts": "2026-04-29T02:47:29", "event": "state", "step": 17, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 59, "max_hp": 80}
+{"ts": "2026-04-29T02:47:29", "event": "combat_plan", "score": 67.8, "sequence": ["setup strike", "strike", "defend"], "energy": 3, "incoming": 8}
+{"ts": "2026-04-29T02:47:29", "event": "action", "action": "play_card", "payload": {"card_index": 4, "target": "SOUL_FYSH_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:30", "event": "state", "step": 18, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 59, "max_hp": 80}
+{"ts": "2026-04-29T02:47:30", "event": "combat_plan", "score": -2.8, "sequence": ["defend"], "energy": 1, "incoming": 8}
+{"ts": "2026-04-29T02:47:30", "event": "action", "action": "play_card", "payload": {"card_index": 1}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:31", "event": "state", "step": 19, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 59, "max_hp": 80}
+{"ts": "2026-04-29T02:47:32", "event": "state", "step": 20, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 53, "max_hp": 80}
+{"ts": "2026-04-29T02:47:33", "event": "state", "step": 21, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 53, "max_hp": 80}
+{"ts": "2026-04-29T02:47:34", "event": "state", "step": 22, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 51, "max_hp": 80}
+{"ts": "2026-04-29T02:47:35", "event": "state", "step": 23, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 51, "max_hp": 80}
+{"ts": "2026-04-29T02:47:36", "event": "state", "step": 24, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 51, "max_hp": 80}
+{"ts": "2026-04-29T02:47:37", "event": "state", "step": 25, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 51, "max_hp": 80}
+{"ts": "2026-04-29T02:47:37", "event": "state", "step": 26, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 51, "max_hp": 80}
+{"ts": "2026-04-29T02:47:37", "event": "combat_plan", "score": 91.0, "sequence": ["setup strike", "strike"], "energy": 2, "incoming": 0}
+{"ts": "2026-04-29T02:47:37", "event": "action", "action": "play_card", "payload": {"card_index": 1, "target": "SOUL_FYSH_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:47:38", "event": "state", "step": 27, "decision": "combat_play", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 51, "max_hp": 80}
+{"ts": "2026-04-29T02:47:38", "event": "action", "action": "end_turn", "payload": {}, "decision": "combat_play"}

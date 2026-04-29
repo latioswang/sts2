@@ -1,0 +1,85 @@
+{"ts": "2026-04-29T03:11:11", "event": "state", "step": 1, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:11", "event": "continue_existing_lower_ascension", "requested": 3, "actual": 0, "context": {"act": 1, "floor": 9, "ascension": 0}}
+{"ts": "2026-04-29T03:11:11", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:11:14", "event": "state", "step": 2, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:11:14", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:11:16", "event": "state", "step": 3, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:16", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:11:19", "event": "state", "step": 4, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:11:19", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:11:22", "event": "state", "step": 5, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:22", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:11:24", "event": "state", "step": 6, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:11:24", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:11:27", "event": "state", "step": 7, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:27", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:11:29", "event": "state", "step": 8, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:11:29", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:11:32", "event": "state", "step": 9, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:32", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:11:35", "event": "state", "step": 10, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:11:35", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:11:37", "event": "state", "step": 11, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:37", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:11:40", "event": "state", "step": 12, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:11:40", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:11:42", "event": "state", "step": 13, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:42", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:11:45", "event": "state", "step": 14, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:11:45", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:11:48", "event": "state", "step": 15, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:48", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:11:50", "event": "state", "step": 16, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:11:50", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:11:53", "event": "state", "step": 17, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:53", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:11:55", "event": "state", "step": 18, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:11:55", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:11:58", "event": "state", "step": 19, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:11:58", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:01", "event": "state", "step": 20, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:01", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:03", "event": "state", "step": 21, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:03", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:06", "event": "state", "step": 22, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:06", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:08", "event": "state", "step": 23, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:08", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:11", "event": "state", "step": 24, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:11", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:14", "event": "state", "step": 25, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:14", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:16", "event": "state", "step": 26, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:16", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:19", "event": "state", "step": 27, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:19", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:21", "event": "state", "step": 28, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:21", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:24", "event": "state", "step": 29, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:24", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:27", "event": "state", "step": 30, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:27", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:29", "event": "state", "step": 31, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:29", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:32", "event": "state", "step": 32, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:32", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:34", "event": "state", "step": 33, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:34", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:37", "event": "state", "step": 34, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:37", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:40", "event": "state", "step": 35, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:40", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:42", "event": "state", "step": 36, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:42", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:45", "event": "state", "step": 37, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:45", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:47", "event": "state", "step": 38, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:47", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:50", "event": "state", "step": 39, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:50", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:53", "event": "state", "step": 40, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:53", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:12:55", "event": "state", "step": 41, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 29, "max_hp": 80}
+{"ts": "2026-04-29T03:12:55", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:12:58", "event": "state", "step": 42, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:12:58", "event": "action", "action": "skip_card_reward", "payload": {}, "decision": "card_reward"}

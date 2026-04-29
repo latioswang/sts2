@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,10 @@ from analyze_autopilot_logs import aggregate, summarize_file
 Json = dict[str, Any]
 ROOT = Path(__file__).resolve().parents[1]
 autopilot.log = lambda message: None
+
+
+def discover_log_paths() -> list[Path]:
+    return sorted((ROOT / "logs").glob("autopilot-*.jsonl"), key=lambda path: path.name)
 
 
 def load_rows(paths: list[Path]) -> list[Json]:
@@ -323,21 +328,34 @@ def main() -> int:
     parser.add_argument("--top", type=int, default=12)
     parser.add_argument("--max-states", type=int, default=0)
     parser.add_argument("--synthetic-only", action="store_true")
+    parser.add_argument("--require-logs", action="store_true")
     args = parser.parse_args()
 
     paths = args.paths
     if args.synthetic_only:
         paths = []
     elif args.latest:
-        paths = sorted((ROOT / "logs").glob("autopilot-*.jsonl"), key=lambda p: p.stat().st_mtime)[-args.latest:]
+        paths = discover_log_paths()[-args.latest:]
     if not paths and not args.synthetic_only:
-        paths = sorted((ROOT / "logs").glob("autopilot-*.jsonl"))
+        paths = discover_log_paths()
+    if args.require_logs and not paths:
+        print("error: no real autopilot logs found", file=sys.stderr)
+        return 2
+    if args.require_logs and args.latest and len(paths) < args.latest:
+        print(f"error: expected at least {args.latest} real autopilot logs, found {len(paths)}", file=sys.stderr)
+        return 2
 
     summaries = [summarize_file(path) for path in paths]
     rows = load_rows(paths)
     combat_states = extract_combat_states(rows)
+    if args.require_logs and args.max_states > 0 and len(combat_states) < args.max_states:
+        print(f"error: expected at least {args.max_states} real combat states, found {len(combat_states)}", file=sys.stderr)
+        return 2
     if args.max_states > 0:
         combat_states = combat_states[-args.max_states :]
+    if args.require_logs and not combat_states:
+        print("error: real autopilot logs did not contain combat states", file=sys.stderr)
+        return 2
     if not combat_states:
         combat_states = synthetic_combat_states()
     evaluations = [evaluate_state(summary) for summary in combat_states]
