@@ -1,0 +1,19 @@
+{"ts": "2026-04-29T02:46:04", "event": "state", "step": 1, "decision": "combat_play", "context": {"act": 1, "floor": 11, "ascension": 0}, "hp": 13, "max_hp": 80}
+{"ts": "2026-04-29T02:46:05", "event": "state", "step": 2, "decision": "combat_play", "context": {"act": 1, "floor": 11, "ascension": 0}, "hp": 13, "max_hp": 80}
+{"ts": "2026-04-29T02:46:06", "event": "state", "step": 3, "decision": "combat_play", "context": {"act": 1, "floor": 11, "ascension": 0}, "hp": 13, "max_hp": 80}
+{"ts": "2026-04-29T02:46:06", "event": "combat_plan", "score": 73.0, "sequence": ["setup strike", "strike"], "energy": 2, "incoming": 6}
+{"ts": "2026-04-29T02:46:06", "event": "action", "action": "play_card", "payload": {"card_index": 1, "target": "FOSSIL_STALKER_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:46:07", "event": "state", "step": 4, "decision": "combat_play", "context": {"act": 1, "floor": 11, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T02:46:08", "event": "state", "step": 5, "decision": "combat_rewards", "context": {"act": 1, "floor": 11, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:46:08", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T02:46:10", "event": "state", "step": 6, "decision": "card_reward", "context": {"act": 1, "floor": 11, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T02:46:10", "event": "action", "action": "select_card_reward", "payload": {"card_index": 2}, "decision": "card_reward"}
+{"ts": "2026-04-29T02:46:13", "event": "state", "step": 7, "decision": "map_select", "context": {"act": 1, "floor": 11, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:46:13", "event": "action", "action": "choose_map_node", "payload": {"index": 1}, "decision": "map_select"}
+{"ts": "2026-04-29T02:46:15", "event": "state", "step": 8, "decision": "shop", "context": {"act": 1, "floor": 12, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:46:15", "event": "action", "action": "shop_purchase", "payload": {"index": 13}, "decision": "shop"}
+{"ts": "2026-04-29T02:46:16", "event": "state", "step": 9, "decision": "card_select", "context": {"act": 1, "floor": 12, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:46:16", "event": "action", "action": "confirm_selection", "payload": {}, "decision": "card_select"}
+{"ts": "2026-04-29T02:46:17", "event": "state", "step": 10, "decision": "map_select", "context": {"act": 1, "floor": 12, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:46:17", "event": "action", "action": "choose_map_node", "payload": {"index": 0}, "decision": "map_select"}
+{"ts": "2026-04-29T02:46:20", "event": "state", "step": 11, "decision": "rest_site", "context": {"act": 1, "floor": 13, "ascension": 0}, "hp": 43, "max_hp": 80}

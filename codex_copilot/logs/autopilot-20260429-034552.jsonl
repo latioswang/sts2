@@ -1,0 +1,3 @@
+{"ts": "2026-04-29T03:45:52", "event": "card_reward_options", "context": {"act": 1, "floor": 3}, "scores": [{"index": 1, "name": "shrug it off", "score": 130.4}, {"index": 0, "name": "strike", "score": 12.0}], "recommended_action": "pick", "recommended_index": 1, "auto_pick": false}
+{"ts": "2026-04-29T03:45:52", "event": "waiting_for_human_card_reward", "context": {"act": 1, "floor": 3}, "options": [{"index": 1, "name": "shrug it off", "score": 130.4}, {"index": 0, "name": "strike", "score": 12.0}]}
+{"ts": "2026-04-29T03:45:53", "event": "human_card_reward_choice_detected", "previous_context": {"act": 1, "floor": 3}, "next_decision": "map_select", "next_context": {"act": 1, "floor": 4}}

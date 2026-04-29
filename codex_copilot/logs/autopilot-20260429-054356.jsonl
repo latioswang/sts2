@@ -1,0 +1,100 @@
+{"ts": "2026-04-29T05:43:56", "event": "state", "step": 1, "decision": "menu", "context": {"act": null, "floor": null, "ascension": null}, "hp": null, "max_hp": null, "status": "step 1: menu | act=None floor=None asc=None | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:56", "event": "action", "action": "start_new_game", "payload": {"character": "IRONCLAD", "ascension": 3}, "decision": "menu"}
+{"ts": "2026-04-29T05:43:57", "event": "state", "step": 2, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 2: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:57", "event": "restart_existing_lower_ascension", "requested": 3, "actual": 0, "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:57", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:57", "event": "action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 3, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 3: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 4, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 4: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 5, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 5: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 6, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 6: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 7, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 7: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 8, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 8: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 9, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 9: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 10, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 10: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 11, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 11: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 12, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 12: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 13, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 13: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 14, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 14: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 15, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 15: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 16, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 16: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 17, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 17: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 18, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 18: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 19, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 19: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 20, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 20: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 21, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 21: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 22, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 22: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 23, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 23: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 24, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 24: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 25, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 25: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 26, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 26: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 27, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 27: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 28, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 28: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 29, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 29: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:58", "event": "state", "step": 30, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 30: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:58", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:58", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:59", "event": "state", "step": 31, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 31: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:59", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:59", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:59", "event": "state", "step": 32, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 32: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T05:43:59", "event": "returning_to_menu_for_restart", "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T05:43:59", "event": "blocked_repeated_action", "action": "return_to_main_menu", "payload": {}, "decision": "unknown"}
+{"ts": "2026-04-29T05:43:59", "event": "state", "step": 33, "decision": "event_choice", "context": {"act": 1, "floor": 1, "ascension": 0}, "hp": 80, "max_hp": 80, "status": "step 33: event_choice | act=1 floor=1 asc=0 | hp=80/80 | gold=99 | deck=10 | mode=auto-card,tracker-pro | event=Neow | options="}
+{"ts": "2026-04-29T05:43:59", "event": "returning_to_menu_for_restart", "decision": "event_choice", "context": {"act": 1, "floor": 1, "ascension": 0}}
+{"ts": "2026-04-29T05:43:59", "event": "action", "action": "return_to_main_menu", "payload": {}, "decision": "event_choice"}
+{"ts": "2026-04-29T05:44:14", "event": "bridge_action_failed", "action": "return_to_main_menu", "error": "timed out", "failures": 1}

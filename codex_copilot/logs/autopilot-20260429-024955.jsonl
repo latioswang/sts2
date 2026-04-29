@@ -1,0 +1,8 @@
+{"ts": "2026-04-29T02:49:55", "event": "state", "step": 1, "decision": "game_over", "context": {"act": 1, "floor": 17, "ascension": 0}, "hp": 0, "max_hp": 80}
+{"ts": "2026-04-29T02:49:55", "event": "action", "action": "return_to_main_menu", "payload": {}, "decision": "game_over"}
+{"ts": "2026-04-29T02:49:56", "event": "state", "step": 2, "decision": "menu", "context": {"act": null, "floor": null, "ascension": null}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T02:49:56", "event": "action", "action": "start_new_game", "payload": {"character": "IRONCLAD", "ascension": 0}, "decision": "menu"}
+{"ts": "2026-04-29T02:49:58", "event": "state", "step": 3, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T02:49:59", "event": "state", "step": 4, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T02:50:00", "event": "state", "step": 5, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T02:50:01", "event": "state", "step": 6, "decision": "event_choice", "context": {"act": 1, "floor": 1, "ascension": 0}, "hp": 80, "max_hp": 80}

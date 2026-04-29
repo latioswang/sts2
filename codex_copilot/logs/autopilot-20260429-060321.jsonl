@@ -1,0 +1,5 @@
+{"ts": "2026-04-29T06:03:21", "event": "state", "step": 1, "decision": "menu", "context": {"act": null, "floor": null, "ascension": null}, "hp": null, "max_hp": null, "status": "step 1: menu | act=None floor=None asc=None | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T06:03:21", "event": "action", "action": "start_new_game", "payload": {"character": "IRONCLAD", "ascension": 3}, "decision": "menu"}
+{"ts": "2026-04-29T06:03:22", "event": "state", "step": 2, "decision": "unknown", "context": {"act": 1, "floor": 0, "ascension": 0}, "hp": null, "max_hp": null, "status": "step 2: unknown | act=1 floor=0 asc=0 | hp=None/None | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T06:03:22", "event": "restart_existing_lower_ascension", "requested": 3, "actual": 0, "context": {"act": 1, "floor": 0, "ascension": 0}}
+{"ts": "2026-04-29T06:03:22", "event": "target_ascension_restart_unknown_state", "context": {"act": 1, "floor": 0, "ascension": 0}}

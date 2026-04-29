@@ -1,0 +1,2 @@
+{"ts": "2026-04-29T02:50:37", "event": "state", "step": 1, "decision": "combat_play", "context": {"act": 1, "floor": 2, "ascension": 0}, "hp": 73, "max_hp": 80}
+{"ts": "2026-04-29T02:50:37", "event": "blocked_active_abandon", "decision": "combat_play", "context": {"act": 1, "floor": 2, "ascension": 0}}

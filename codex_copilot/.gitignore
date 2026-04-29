@@ -9,6 +9,7 @@ tmp/
 logs/*.jsonl
 logs/*.md
 logs/**/*.jsonl
+!logs/autopilot-*.jsonl
 logs/regression-*.json
 logs/batches/
 vendor/cli-anything-sts2/bridge/plugin/.dotnet-cli-home/

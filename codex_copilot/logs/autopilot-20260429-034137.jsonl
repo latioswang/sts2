@@ -1,0 +1,7 @@
+{"ts": "2026-04-29T03:41:37", "event": "state", "step": 1, "decision": "card_reward", "context": {"act": 1, "floor": 3, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T03:41:37", "event": "action", "action": "select_card_reward", "payload": {"card_index": 1}, "decision": "card_reward"}
+{"ts": "2026-04-29T03:41:39", "event": "state", "step": 2, "decision": "combat_rewards", "context": {"act": 1, "floor": 3, "ascension": 0}, "hp": 68, "max_hp": 68}
+{"ts": "2026-04-29T03:41:39", "event": "action", "action": "proceed", "payload": {}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T03:41:42", "event": "state", "step": 3, "decision": "map_select", "context": {"act": 1, "floor": 3, "ascension": 0}, "hp": 68, "max_hp": 68}
+{"ts": "2026-04-29T03:41:42", "event": "route_scores", "scores": [31.9, 31.9], "choices": [{"index": 0, "type": "monster", "leads_to": [{"col": 0, "row": 4, "type": "Monster"}]}, {"index": 1, "type": "monster", "leads_to": [{"col": 2, "row": 4, "type": "Monster"}]}], "deck_power": 14.0, "profile": {"size": 1, "names": ["setup strike"], "attack_count": 1, "block_count": 0, "draw_count": 0, "scaling_count": 1, "aoe_count": 0, "frontload_count": 0, "strike_count": 0, "defend_count": 0, "starter_count": 0, "avg_attack_damage": 7.0, "block_per_block_card": 0.0}}
+{"ts": "2026-04-29T03:41:42", "event": "action", "action": "choose_map_node", "payload": {"index": 0}, "decision": "map_select"}

@@ -1,0 +1,1 @@
+{"ts": "2026-04-29T03:42:53", "event": "card_reward_options", "context": {"act": 1, "floor": 4}, "scores": [{"index": 1, "name": "shrug it off", "score": 130.4}, {"index": 0, "name": "strike", "score": 12.0}], "recommended_action": "pick", "recommended_index": 1, "auto_pick": false}

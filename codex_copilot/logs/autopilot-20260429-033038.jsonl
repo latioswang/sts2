@@ -1,0 +1,5 @@
+{"ts": "2026-04-29T03:30:38", "event": "state", "step": 1, "decision": "combat_play", "context": {"act": 1, "floor": 2, "ascension": 0}, "hp": 59, "max_hp": 68}
+{"ts": "2026-04-29T03:30:38", "event": "restart_existing_lower_ascension", "requested": 3, "actual": 0, "context": {"act": 1, "floor": 2, "ascension": 0}}
+{"ts": "2026-04-29T03:30:38", "event": "returning_to_menu_for_restart", "decision": "combat_play", "context": {"act": 1, "floor": 2, "ascension": 0}}
+{"ts": "2026-04-29T03:30:38", "event": "action", "action": "return_to_main_menu", "payload": {}, "decision": "combat_play"}
+{"ts": "2026-04-29T03:30:53", "event": "bridge_action_failed", "action": "return_to_main_menu", "error": "timed out", "failures": 1}

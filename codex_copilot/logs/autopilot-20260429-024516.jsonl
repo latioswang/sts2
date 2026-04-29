@@ -1,0 +1,39 @@
+{"ts": "2026-04-29T02:45:16", "event": "state", "step": 1, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:16", "event": "action", "action": "use_potion", "payload": {"slot": 1}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:45:17", "event": "state", "step": 2, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:17", "event": "combat_plan", "score": 184.4, "sequence": ["setup strike+", "thunderclap+", "strike"], "energy": 3, "incoming": 10}
+{"ts": "2026-04-29T02:45:17", "event": "action", "action": "play_card", "payload": {"card_index": 0, "target": "HAUNTED_SHIP_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:45:17", "event": "state", "step": 3, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:17", "event": "combat_plan", "score": 149.0, "sequence": ["thunderclap+", "strike"], "energy": 2, "incoming": 10}
+{"ts": "2026-04-29T02:45:17", "event": "action", "action": "play_card", "payload": {"card_index": 0, "target": "HAUNTED_SHIP_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:45:18", "event": "state", "step": 4, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:18", "event": "combat_plan", "score": 91.8, "sequence": ["strike"], "energy": 1, "incoming": 10}
+{"ts": "2026-04-29T02:45:18", "event": "action", "action": "play_card", "payload": {"card_index": 0, "target": "HAUNTED_SHIP_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:45:19", "event": "state", "step": 5, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:19", "event": "action", "action": "end_turn", "payload": {}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:45:20", "event": "state", "step": 6, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:21", "event": "state", "step": 7, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:22", "event": "state", "step": 8, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:22", "event": "state", "step": 9, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:22", "event": "action", "action": "use_potion", "payload": {"slot": 0, "target": "HAUNTED_SHIP_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:45:23", "event": "state", "step": 10, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:23", "event": "combat_plan", "score": 64.8, "sequence": ["shrug it off", "strike", "strike"], "energy": 3, "incoming": 3}
+{"ts": "2026-04-29T02:45:23", "event": "action", "action": "play_card", "payload": {"card_index": 4}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:45:24", "event": "state", "step": 11, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:24", "event": "combat_plan", "score": 73.8, "sequence": ["pommel strike+", "strike"], "energy": 2, "incoming": 3}
+{"ts": "2026-04-29T02:45:24", "event": "action", "action": "play_card", "payload": {"card_index": 4, "target": "HAUNTED_SHIP_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:45:25", "event": "state", "step": 12, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 19, "max_hp": 80}
+{"ts": "2026-04-29T02:45:25", "event": "combat_plan", "score": 122.8, "sequence": ["strike"], "energy": 1, "incoming": 3}
+{"ts": "2026-04-29T02:45:25", "event": "action", "action": "play_card", "payload": {"card_index": 1, "target": "HAUNTED_SHIP_0"}, "decision": "combat_play"}
+{"ts": "2026-04-29T02:45:26", "event": "state", "step": 13, "decision": "combat_play", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T02:45:27", "event": "state", "step": 14, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 25, "max_hp": 80}
+{"ts": "2026-04-29T02:45:27", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T02:45:29", "event": "state", "step": 15, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 25, "max_hp": 80}
+{"ts": "2026-04-29T02:45:29", "event": "action", "action": "claim_reward", "payload": {"index": 0}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T02:45:32", "event": "state", "step": 16, "decision": "card_reward", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": null, "max_hp": null}
+{"ts": "2026-04-29T02:45:32", "event": "action", "action": "select_card_reward", "payload": {"card_index": 1}, "decision": "card_reward"}
+{"ts": "2026-04-29T02:45:34", "event": "state", "step": 17, "decision": "combat_rewards", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 25, "max_hp": 80}
+{"ts": "2026-04-29T02:45:34", "event": "action", "action": "proceed", "payload": {}, "decision": "combat_rewards"}
+{"ts": "2026-04-29T02:45:37", "event": "state", "step": 18, "decision": "map_select", "context": {"act": 1, "floor": 9, "ascension": 0}, "hp": 25, "max_hp": 80}
+{"ts": "2026-04-29T02:45:37", "event": "action", "action": "choose_map_node", "payload": {"index": 0}, "decision": "map_select"}
+{"ts": "2026-04-29T02:45:39", "event": "state", "step": 19, "decision": "treasure", "context": {"act": 1, "floor": 10, "ascension": 0}, "hp": 25, "max_hp": 80}

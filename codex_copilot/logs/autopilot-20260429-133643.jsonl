@@ -1,0 +1,8 @@
+{"ts": "2026-04-29T13:36:43", "event": "state", "step": 1, "decision": "card_select", "context": {"act": 2, "floor": 18, "ascension": 1}, "hp": 61, "max_hp": 61, "status": "step 1: card_select | act=2 floor=18 asc=1 | hp=61/61 | gold=360 | deck=22 | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T13:36:43", "event": "action", "action": "select_card", "payload": {"index": 18}, "decision": "card_select"}
+{"ts": "2026-04-29T13:36:47", "event": "state", "step": 2, "decision": "card_select", "context": {"act": 2, "floor": 18, "ascension": 1}, "hp": 61, "max_hp": 61, "status": "step 2: card_select | act=2 floor=18 asc=1 | hp=61/61 | gold=360 | deck=22 | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T13:36:47", "event": "action", "action": "select_card", "payload": {"index": 16}, "decision": "card_select"}
+{"ts": "2026-04-29T13:36:52", "event": "state", "step": 3, "decision": "card_select", "context": {"act": 2, "floor": 18, "ascension": 1}, "hp": 61, "max_hp": 61, "status": "step 3: card_select | act=2 floor=18 asc=1 | hp=61/61 | gold=360 | deck=22 | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T13:36:52", "event": "action", "action": "select_card", "payload": {"index": 15}, "decision": "card_select"}
+{"ts": "2026-04-29T13:36:57", "event": "state", "step": 4, "decision": "card_select", "context": {"act": 2, "floor": 18, "ascension": 1}, "hp": 61, "max_hp": 61, "status": "step 4: card_select | act=2 floor=18 asc=1 | hp=61/61 | gold=360 | deck=22 | mode=auto-card,tracker-pro"}
+{"ts": "2026-04-29T13:36:57", "event": "blocked_stale_state", "decision": "card_select", "context": {"act": 2, "floor": 18, "ascension": 1}, "hp": 61, "max_hp": 61}
