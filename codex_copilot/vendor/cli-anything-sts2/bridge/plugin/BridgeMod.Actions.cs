@@ -133,8 +133,11 @@ public static partial class BridgeMod
         if (popup != null && popup.IsVisibleInTree())
         {
             var yesButton = FindAll<NPopupYesNoButton>(popup)
-                .FirstOrDefault(button => button.IsVisibleInTree());
-            yesButton?.ForceClick();
+                .Where(button => button.IsVisibleInTree())
+                .LastOrDefault();
+            if (yesButton == null)
+                return Error("Abandon confirmation popup is open but no confirmation button is visible");
+            yesButton.ForceClick();
         }
 
         return new Dictionary<string, object?>
